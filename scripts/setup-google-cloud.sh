@@ -9,7 +9,8 @@
 set -euo pipefail
 
 PROJECT="${1:?Usage: bash scripts/setup-google-cloud.sh PROJECT_ID}"
-REPO="${GITHUB_REPO:-randyandrays-cmd/randyandrays-site}"
+# Spelled exactly as GitHub reports it: the deploy sign-in compares it letter for letter.
+REPO="${GITHUB_REPO:-RandyandRays-cmd/randyandrays-site}"
 REGION="us-east1"
 DEPLOY_SA="github-deploy@$PROJECT.iam.gserviceaccount.com"
 RUN_SA="rr-api@$PROJECT.iam.gserviceaccount.com"
