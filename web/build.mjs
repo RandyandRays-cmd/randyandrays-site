@@ -2,14 +2,14 @@
 import { mkdirSync, writeFileSync, readFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS } from './src/site.mjs';
+import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS, FAQS } from './src/site.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const patterns = readFileSync(join(here, 'src/patterns.svg.inc'), 'utf8');
 
-const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Materials'], ['/about', 'About']];
+const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Materials'], ['/about', 'About'], ['/faq', 'FAQ']];
 
 function photo({ pattern, photo: file, caption, where }, cls = '') {
   const alt = [caption, where].filter(Boolean).join(', ');
@@ -52,6 +52,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(BIZ.name)}">
 <meta property="og:url" content="${canonical}">
 <meta name="theme-color" content="#1f2a33">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -59,7 +60,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
+${[].concat(schema || []).map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="rr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${patterns}</svg>
@@ -77,19 +78,41 @@ ${footer}
 const svcCards = (list) => `<div class="rr-svc">${list.map((s) => `<a class="card" href="/services/${s.id}">${photo({ ...s, caption: '', where: '' })}<div class="b"><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="more">See more →</span></div></a>`).join('')}</div>`;
 const areaChips = `<div class="rr-areas">${AREAS.map((a) => `<span>${esc(a)}</span>`).join('')}</div>`;
 
+// One description of the business, reused by every page's structured data,
+// so Google and AI assistants see the same facts everywhere.
+const BIZ_ID = `${BIZ.url}/#business`;
+const SUMMARY = `Hardscape contractor in Jacksonville and Northeast Florida: paver driveways, pool decks, patios, outdoor kitchens, fire pits, retaining and sitting walls, and paver cleaning, sealing and repairs.`;
 const business = {
-  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness',
-  name: BIZ.legalName, url: BIZ.url, telephone: '+1-904-874-5800', email: BIZ.email,
-  description: 'Hardscape contractor in Jacksonville and Northeast Florida: paver driveways, pool decks, patios, outdoor kitchens, fire pits and walls.',
+  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID,
+  name: BIZ.name, legalName: BIZ.legalName, alternateName: 'Randy and Rays', url: `${BIZ.url}/`,
+  logo: `${BIZ.url}/assets/favicon.svg`, image: `${BIZ.url}/assets/favicon.svg`,
+  telephone: '+1-904-874-5800', email: BIZ.email,
+  description: SUMMARY,
+  slogan: 'When quality counts.',
+  foundingDate: BIZ.founded,
+  founder: { '@type': 'Person', name: BIZ.owner },
+  address: { '@type': 'PostalAddress', addressLocality: BIZ.city, addressRegion: BIZ.region, addressCountry: 'US' },
   areaServed: AREAS.map((a) => ({ '@type': 'Place', name: `${a}, Florida` })),
+  knowsAbout: ['Paver installation', 'Hardscaping', 'Travertine', 'Paver sealing', 'Retaining walls', 'Pool decks', 'Outdoor kitchens'],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '16:30' }],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Hardscape services',
+    itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.short, url: `${BIZ.url}/services/${s.id}` } })),
+  },
+  ...(BIZ.profiles.length ? { sameAs: BIZ.profiles } : {}),
 };
+const provider = { '@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, name: BIZ.name, telephone: '+1-904-874-5800', url: `${BIZ.url}/` };
+const faqSchema = (list) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const faqList = (list) => `<div class="rr-faq">${list.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
 
 const pages = [];
 
 // Home
 pages.push({
-  path: '/', schema: business,
+  path: '/', schema: [business, faqSchema(FAQS.slice(0, 6))],
   title: `${BIZ.name} | Paver driveways, pool decks and patios in Jacksonville, FL`,
   desc: `Hardscape contractor in Jacksonville and Northeast Florida since ${BIZ.since}. Paver driveways, pool decks, patios, outdoor kitchens and walls. Free estimates, reply within one business day.`,
   body: `<section class="rr-hero"><div><p class="rr-kick">Jacksonville &amp; Northeast Florida · since ${esc(BIZ.since)}</p><h1>Pavers and hardscapes, <span>built to last.</span></h1>
@@ -104,7 +127,8 @@ ${photo(SERVICES[0], 'tall')}</section>
     : photo(GALLERY[3])}
 <div><p class="rr-kick">Why homeowners call Randy</p><h2 class="sec">Grown on referrals, not advertising</h2><p style="color:var(--rr-muted);margin:10px 0 0">Randy arrived in Jacksonville in 2002 from custom cabinetry and ran crews for a landscape design firm before starting his own company. Most new work still comes from past customers and the suppliers who know his work.</p><p style="margin:14px 0 0"><a href="/about">Read our story</a></p></div></div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">How it works</p><h2 class="sec">From first call to finished patio</h2><div class="rr-steps"><div><b>Tell us the project</b><span>Online or by phone. Reply within a business day.</span></div><div><b>Free site visit</b><span>Randy measures and checks the soil and drainage.</span></div><div><b>Clear written quote</b><span>Materials, layout and price, line by line.</span></div><div><b>Built and warrantied</b><span>Up to 5 years on craftsmanship.</span></div></div></section>
-<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>${band}`,
+<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>
+<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Common questions</p><h2 class="sec">Straight answers</h2>${faqList(FAQS.slice(0, 6))}<p style="margin:16px 0 0"><a href="/faq">All questions</a></p></section>${band}`,
 });
 
 // Services index
@@ -123,7 +147,7 @@ for (const s of SERVICES) {
     path: `/services/${s.id}`,
     title: `${s.name} in Jacksonville and Northeast Florida | ${BIZ.name}`,
     desc: s.short,
-    schema: { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short, provider: { '@type': 'HomeAndConstructionBusiness', name: BIZ.legalName, telephone: '+1-904-874-5800', url: BIZ.url }, areaServed: AREAS.map((a) => `${a}, Florida`) },
+    schema: { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short, serviceType: s.name, url: `${BIZ.url}/services/${s.id}`, provider, areaServed: AREAS.map((a) => ({ '@type': 'Place', name: `${a}, Florida` })) },
     body: `<section class="rr-sec"><div class="rr-two"><div><p class="rr-kick"><a href="/services" style="color:inherit;text-decoration:none">Services</a></p><h1 class="pg">${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>
 <ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
 <div class="rr-btns" style="margin-top:20px"><a class="rr-cta" href="/free-estimate?type=${encodeURIComponent(s.type)}">Get a free estimate</a><a class="rr-ghost" href="${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a></div>
@@ -156,7 +180,7 @@ pages.push({
 
 // About
 pages.push({
-  path: '/about',
+  path: '/about', schema: business,
   title: `About ${BIZ.name} | Hardscape contractor in Jacksonville, FL`,
   desc: 'Randy Metzger has built paver driveways, patios and pool decks in Northeast Florida for over 20 years. The story of Randy & Ray\'s.',
   body: `<section class="rr-sec"><div class="rr-two"><div><p class="rr-kick">About</p><h1 class="pg">Two friends, one standard: when quality counts.</h1>
@@ -165,6 +189,14 @@ pages.push({
 <div class="rr-badges"><span>Licensed &amp; insured</span><span>${esc(BIZ.warranty)}</span><span>${esc(BIZ.hours)}</span></div></div>
 ${photo({ pattern: 'p-trav', photo: '', caption: '', where: '' }, 'tall')}</div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>${band}`,
+});
+
+// FAQ
+pages.push({
+  path: '/faq', schema: faqSchema(FAQS),
+  title: `Paver and hardscape questions answered | ${BIZ.name}, Jacksonville FL`,
+  desc: 'Straight answers on paver driveways, pool decks, patios, materials, warranty, estimates and service areas in Jacksonville and Northeast Florida.',
+  body: `<section class="rr-sec"><p class="rr-kick">FAQ</p><h1 class="pg">Questions homeowners ask Randy</h1><p class="lead">Short, straight answers. If yours isn't here, call <a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a>.</p>${faqList(FAQS)}</section>${band}`,
 });
 
 // Free estimate (the 3-step quote form). Works without JavaScript as one long form.
@@ -228,5 +260,57 @@ cpSync(join(here, 'admin'), join(out, 'admin'), { recursive: true });
 
 const indexable = pages.filter((p) => !p.noindex);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${BIZ.url}${p.path === '/' ? '/' : p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${BIZ.url}/sitemap.xml\n`);
+// robots.txt: everyone may read the public site. AI search and assistant crawlers are
+// named on purpose so ChatGPT, Claude, Perplexity, Gemini, Copilot and Apple can find
+// and quote us. A crawler named in its own group ignores the `*` group, so each group
+// repeats the private paths.
+const AI_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'DuckAssistBot', 'meta-externalagent'];
+const privatePaths = 'Allow: /\nDisallow: /admin\nDisallow: /api/\n';
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\n${privatePaths}\n${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\n${privatePaths}\nSitemap: ${BIZ.url}/sitemap.xml\n`);
+
+// llms.txt: a plain summary of the business for AI assistants (llmstxt.org format).
+// Built from site.mjs so it always matches the pages.
+const llms = `# ${BIZ.legalName}
+
+> ${SUMMARY} In the trade since ${BIZ.since}; ${BIZ.legalName} formed in ${BIZ.founded}. Owner: ${BIZ.owner}. ${BIZ.warranty} on most new installations. Free site visit and written estimate.
+
+## Contact
+
+- Phone: ${BIZ.phone}
+- Email: ${BIZ.email}
+- Hours: ${BIZ.hours}
+- Based in: ${BIZ.city}, Florida
+- Reply to every request within one business day
+- Free estimate form: ${BIZ.url}/free-estimate
+- Licensed and insured${BIZ.licence ? `, licence #${BIZ.licence}` : ''}
+
+## Service areas
+
+${AREAS.map((a) => `- ${a}, Florida`).join('\n')}
+
+## Services
+
+${SERVICES.map((s) => `- [${s.name}](${BIZ.url}/services/${s.id}): ${s.short}`).join('\n')}
+
+${ALSO}
+
+## Materials
+
+${MATERIALS.map((m) => `- ${m.name}: ${m.text}`).join('\n')}
+
+## Questions and answers
+
+${FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+
+## Pages
+
+- [Home](${BIZ.url}/)
+- [Services](${BIZ.url}/services)
+- [Projects](${BIZ.url}/projects)
+- [Materials](${BIZ.url}/materials)
+- [About](${BIZ.url}/about)
+- [FAQ](${BIZ.url}/faq)
+- [Free estimate](${BIZ.url}/free-estimate)
+`;
+writeFileSync(join(out, 'llms.txt'), llms);
 console.log(`Built ${pages.length} pages into web/dist`);
