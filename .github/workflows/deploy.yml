@@ -1,0 +1,83 @@
+# Publishes the site every time a pull request is merged into main.
+# Website -> Firebase Hosting. Quote form and CRM -> Cloud Run. Leads -> Firestore.
+# It signs in to Google Cloud without a stored password (Workload Identity Federation).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  REGION: us-east1
+  SERVICE: rr-api
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: node web/build.mjs
+      - run: npm ci
+        working-directory: api
+      - run: npm test
+        working-directory: api
+
+  deploy:
+    needs: check
+    # Skipped until the one-time Google Cloud setup is done (see README).
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push the backend
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT/rr/$SERVICE:$GITHUB_SHA"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" api
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Deploy the backend to Cloud Run
+        env:
+          ADMIN_EMAILS: ${{ vars.ADMIN_EMAILS }}
+          FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --project "$PROJECT" --region "$REGION" --image "$IMAGE" \
+            --service-account "rr-api@$PROJECT.iam.gserviceaccount.com" \
+            --allow-unauthenticated \
+            --memory 256Mi --max-instances 3 \
+            --set-env-vars "^;^ADMIN_EMAILS=$ADMIN_EMAILS;FIREBASE_WEB_API_KEY=$FIREBASE_WEB_API_KEY" \
+            --quiet
+
+      - name: Build the website
+        run: node web/build.mjs
+
+      - name: Deploy the website and database rules to Firebase
+        run: npx --yes firebase-tools@latest deploy --only hosting,firestore:rules --project "$PROJECT" --non-interactive

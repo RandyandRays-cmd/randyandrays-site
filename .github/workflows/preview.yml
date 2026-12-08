@@ -1,0 +1,44 @@
+# Every pull request gets checked, and gets its own preview link once
+# the Google Cloud setup is done. The preview shares the live backend,
+# so a quote sent from a preview lands in the real CRM.
+name: Preview
+
+on:
+  pull_request:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: node web/build.mjs
+      - run: npm ci
+        working-directory: api
+      - run: npm test
+        working-directory: api
+
+      - uses: google-github-actions/auth@v2
+        if: vars.GCP_PROJECT_ID != '' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Publish a preview link
+        if: vars.GCP_PROJECT_ID != '' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          npx --yes firebase-tools@latest hosting:channel:deploy "pr-$PR" --expires 7d --project "$PROJECT" --non-interactive --json > preview.json
+          URL=$(node -e "const r=require('./preview.json').result;console.log(Object.values(r)[0].url)")
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="Preview of this pull request: $URL (good for 7 days)" > /dev/null || true
