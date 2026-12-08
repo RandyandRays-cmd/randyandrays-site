@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jobs | Randy &amp; Ray's</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/admin"><b>Randy &amp; Ray's</b><span>Jobs</span></a>
+  <div class="who" id="who" hidden><span id="whoEmail"></span><button type="button" class="btn" id="signout">Sign out</button></div>
+</header>
+
+<main id="gate" class="gate">
+  <h1>Sign in to see your leads</h1>
+  <p id="gateMsg">Checking…</p>
+  <button type="button" class="btn pri" id="signin" hidden>Sign in with Google</button>
+  <p><a href="/">Back to the website</a></p>
+</main>
+
+<main id="crm" hidden>
+  <div class="bar">
+    <div class="stats" id="stats"></div>
+    <div class="acts">
+      <label class="chk"><input type="checkbox" id="showLost"> Show lost</label>
+      <button type="button" class="btn" id="refresh">Refresh</button>
+      <button type="button" class="btn pri" id="add">Add a lead</button>
+    </div>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="board" id="board"></div>
+</main>
+
+<dialog id="leadDlg" aria-labelledby="ldName"><div id="leadBody"></div></dialog>
+
+<dialog id="addDlg" aria-labelledby="addTitle">
+  <form id="addForm" class="form" method="dialog">
+    <h2 id="addTitle">Add a lead</h2>
+    <div class="row"><label>First name<input name="firstName" required maxlength="60"></label><label>Last name<input name="lastName" maxlength="60"></label></div>
+    <div class="row"><label>Phone<input name="phone" type="tel" maxlength="30"></label><label>Email<input name="email" type="email" maxlength="120"></label></div>
+    <label>Property address or town<input name="address" maxlength="200"></label>
+    <div class="row"><label>Project<select name="service" id="addService"></select></label><label>Where it came from<select name="source" id="addSource"></select></label></div>
+    <label>Rough size<input name="size" maxlength="120"></label>
+    <label>Notes<textarea name="description" maxlength="2000"></textarea></label>
+    <p class="err" id="addErr" role="alert"></p>
+    <div class="btns"><button type="button" class="btn" id="addCancel">Cancel</button><button type="submit" class="btn pri">Save lead</button></div>
+  </form>
+</dialog>
+
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
