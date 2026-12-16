@@ -129,11 +129,14 @@ export const GALLERY = [
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-covered-porch-st-johns.jpg', alt: 'Paver patio extending from a covered back porch in St. Johns, FL', caption: 'Paver patio' },
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'clay-paver-patio-waterfront.jpg', alt: 'Clay paver patio beside a waterfront railing', caption: 'Paver patio' },
   { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-porc', photo: 'large-format-paver-fire-pit.jpg', alt: 'Large-format pavers set in gravel leading to a round fire pit', caption: 'Large-format pavers and fire pit' },
-  { cat: 'Travertine', svc: 'patios', pattern: 'p-trav', photo: 'travertine-lanai-paver-driveway.jpg', alt: 'Travertine lanai beside a paver driveway with a trench drain', caption: 'Travertine lanai with paver drive' },
-  { cat: 'Travertine', svc: 'patios', pattern: 'p-trav', photo: 'travertine-steps-porch.jpg', alt: 'Travertine steps and front porch above a paver walkway', caption: 'Travertine steps and porch' },
-  { cat: 'Travertine', svc: '', pattern: 'p-trav', photo: 'travertine-pavilion-floor.jpg', alt: 'Travertine floor and step under a stucco pavilion', caption: 'Travertine pavilion floor' },
-  { cat: 'Travertine', svc: '', pattern: 'p-trav', photo: 'travertine-closeup.jpg', alt: 'Close-up of tumbled travertine pavers showing natural veining', caption: 'Travertine close-up' },
-  { cat: 'Travertine', svc: '', pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', caption: 'Travertine lanai floor' },
+  { cat: 'Travertine and marble', svc: 'patios', pattern: 'p-trav', photo: 'travertine-lanai-paver-driveway.jpg', alt: 'Travertine lanai beside a paver driveway with a trench drain', caption: 'Travertine lanai with paver drive' },
+  { cat: 'Travertine and marble', svc: 'patios', pattern: 'p-trav', photo: 'travertine-steps-porch.jpg', alt: 'Travertine steps and front porch above a paver walkway', caption: 'Travertine steps and porch' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-trav', photo: 'travertine-pavilion-floor.jpg', alt: 'Travertine floor and step under a stucco pavilion', caption: 'Travertine pavilion floor' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-trav', photo: 'travertine-closeup.jpg', alt: 'Close-up of tumbled travertine pavers showing natural veining', caption: 'Travertine close-up' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', caption: 'Travertine lanai floor' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-marble', photo: 'blue-marble-patio.jpg', alt: 'Blue marble paver patio in a French pattern', caption: 'Blue marble patio' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-marble', photo: 'blue-marble-patio-closeup.jpg', alt: 'Close-up of blue marble pavers showing gray and white veining', caption: 'Blue marble close-up' },
+  { cat: 'Travertine and marble', svc: '', pattern: 'p-marble', photo: 'blue-marble-patio-stepping-stones.jpg', alt: 'Blue marble stepping stones leading to a marble patio', caption: 'Blue marble patio and stepping stones' },
   { cat: 'Walls', svc: 'walls', pattern: 'p-bond', photo: 'sitting-wall-columns-jacksonville.jpg', alt: 'Block sitting wall with columns at the edge of a paver patio in Jacksonville, FL', caption: 'Sitting wall with columns' },
   { cat: 'Walls', svc: 'walls', pattern: 'p-bond', photo: 'raised-patio-decorative-walls-lake-asbury.jpg', alt: 'Raised paver patio with decorative block walls and columns in Lake Asbury, Clay County, FL', caption: 'Patio with decorative walls' },
   { cat: 'Walkways and entries', svc: 'patios', pattern: 'p-herring', photo: 'paver-garden-path-jacksonville.jpg', alt: 'Curving paver path through a planted garden with a birdbath in Jacksonville, FL', caption: 'Paver path' },
@@ -156,10 +159,10 @@ export const VIDEOS = [
 ];
 
 export const MATERIALS = [
+  { pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', name: 'Travertine', text: 'Natural stone that stays cool in direct sun. Pool decks, patios, drives.' },
+  { pattern: 'p-marble', photo: 'blue-marble-patio-closeup.jpg', alt: 'Close-up of blue marble pavers showing gray and white veining', name: 'Natural marble', text: 'Every slab unique. Patios, walkways and entries.' },
   { pattern: 'p-herring', photo: 'concrete-pavers-herringbone-border.jpg', alt: 'Concrete pavers in herringbone with a contrasting border', name: 'Concrete pavers', text: 'The most popular choice. Endless colors and patterns.' },
   { pattern: 'p-bond', photo: 'clay-pavers-herringbone.jpg', alt: 'Traditional 4x8 clay pavers in a herringbone pattern', name: 'Brick and clay', text: 'Classic color that deepens with age.' },
-  { pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', name: 'Travertine', text: 'Natural stone that stays cool in direct sun. Pool decks, patios, drives.' },
-  { pattern: 'p-marble', photo: '', name: 'Natural marble', text: 'Every slab unique. Patios, walkways and entries.' },
   { pattern: 'p-porc', photo: 'large-format-tile-patio-brick-border.jpg', alt: 'Large-format porcelain tile patio with a brick border', name: 'Large-format porcelain', text: 'Resists stains, fading and humidity. Clean modern look.' },
   { pattern: 'p-basket', photo: '', name: 'Sealing', text: 'Wet-look or matte, with joint sand stabilization and UV protection.' },
 ];

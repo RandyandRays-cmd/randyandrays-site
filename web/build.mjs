@@ -9,7 +9,7 @@ const out = join(here, 'dist');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const patterns = readFileSync(join(here, 'src/patterns.svg.inc'), 'utf8');
 
-const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Materials'], ['/about', 'About']];
+const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Travertine & Marble'], ['/about', 'About']];
 
 // Captions show the project type only, no location.
 // `alt` describes the photo for Google and screen readers; it is not shown on the page.
@@ -156,9 +156,9 @@ ${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-ki
 // Materials
 pages.push({
   path: '/materials',
-  title: `Pavers, travertine, marble and porcelain | ${BIZ.name}`,
-  desc: 'Concrete pavers, brick and clay, travertine, natural marble and large-format porcelain, installed on the right base for Florida soil.',
-  body: `<section class="rr-sec"><p class="rr-kick">Specialty materials</p><h1 class="pg">Premium natural stone and porcelain</h1><p class="lead">Randy's soil know-how matters most with stone: the right base keeps a heavy slab flat for decades.</p>
+  title: `Travertine and marble pavers in Northeast Florida | ${BIZ.name}`,
+  desc: 'Travertine and natural marble, plus concrete pavers, brick and clay and large-format porcelain, installed on the right base for Florida soil.',
+  body: `<section class="rr-sec"><p class="rr-kick">Specialty materials</p><h1 class="pg">Travertine and Marble</h1><p class="lead">Randy's soil know-how matters most with stone: the right base keeps a heavy slab flat for decades.</p>
 <div class="rr-mat">${MATERIALS.map((m) => `<div>${photo({ ...m, caption: '' })}<b>${esc(m.name)}</b><p>${esc(m.text)}</p></div>`).join('')}</div></section>${band}`,
 });
 
