@@ -46,7 +46,7 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'pool-decks', name: 'Pool decks', type: 'Pool deck', pattern: 'p-trav', photo: '',
+    id: 'pool-decks', name: 'Pool decks', type: 'Pool deck', pattern: 'p-trav', photo: 'travertine-pool-deck.jpg', alt: 'Travertine pool deck with rounded coping at the pool edge',
     caption: 'Travertine pool deck', where: 'Ponte Vedra',
     short: 'Slip-resistant, heat-tolerant decks, new or remodelled. Travertine stays cool in full sun.',
     intro: 'A pool deck has to be comfortable under bare feet, grip when it is wet and shed water away from the pool and the house. We build new decks and remodel tired ones.',
