@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS, FAQS } from './src/site.mjs';
+import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS, VIDEOS, FAQS } from './src/site.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
@@ -11,16 +11,20 @@ const patterns = readFileSync(join(here, 'src/patterns.svg.inc'), 'utf8');
 
 const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Materials'], ['/about', 'About'], ['/faq', 'FAQ']];
 
-function photo({ pattern, photo: file, caption, where }, cls = '') {
-  const alt = [caption, where].filter(Boolean).join(', ');
+// Captions show the project type only, no location.
+// `alt` describes the photo for Google and screen readers; it is not shown on the page.
+// With no photo, a stone pattern shows instead; `label` puts words over it.
+function photo({ pattern, photo: file, caption, alt: altText, label, labelNote }, cls = '') {
+  const alt = altText || caption || '';
   const inner = file
     ? `<img src="/images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`
-    : `<svg class="tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pattern})"/><rect width="100%" height="100%" fill="url(#g-sky)"/></svg>`;
-  const cap = caption ? `<figcaption>${esc(caption)}${where ? `<small>${esc(where)}</small>` : ''}</figcaption>` : '';
+    : `<svg class="tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pattern})"/><rect width="100%" height="100%" fill="url(#g-sky)"/></svg>${label ? `<span class="photo-label"><b>${esc(label)}</b>${labelNote ? `<small>${esc(labelNote)}</small>` : ''}</span>` : ''}`;
+  if (!file && label) caption = '';
+  const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
   return `<figure class="photo ${cls}" style="margin:0">${inner}${cap}</figure>`;
 }
 
-const logo = `<a class="rr-logo" href="/" aria-label="${esc(BIZ.name)} home"><svg class="lm" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1f2a33"/><rect x="5" y="5" width="11" height="5.5" rx="1" fill="#b5532f"/><rect x="18" y="5" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="12.5" width="5" height="5.5" rx="1" fill="#e4dccd"/><rect x="12" y="12.5" width="11" height="5.5" rx="1" fill="#b5532f"/><rect x="25" y="12.5" width="4" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="20" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="18" y="20" width="11" height="5.5" rx="1" fill="#b5532f"/></svg><span class="lw"><b>${esc(BIZ.name)}</b><small>${esc(BIZ.tagline)}</small></span></a>`;
+const logo = `<a class="rr-logo" href="/" aria-label="${esc(BIZ.name)} home"><svg class="lm" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1a1a18"/><rect x="5" y="5" width="11" height="5.5" rx="1" fill="#d4a851"/><rect x="18" y="5" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="12.5" width="5" height="5.5" rx="1" fill="#e4dccd"/><rect x="12" y="12.5" width="11" height="5.5" rx="1" fill="#d4a851"/><rect x="25" y="12.5" width="4" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="20" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="18" y="20" width="11" height="5.5" rx="1" fill="#d4a851"/></svg><span class="lw"><b>${esc(BIZ.name)}</b><small>${esc(BIZ.tagline)}</small></span></a>`;
 
 function header(path) {
   const on = (href) => (href === '/' ? path === '/' : path.startsWith(href)) ? ' class="on" aria-current="page"' : '';
@@ -34,10 +38,10 @@ function header(path) {
 
 const band = `<div class="rr-band"><div><h3>Planning a driveway, patio or pool deck?</h3><p>Tell us about it. Randy replies within one business day.</p></div><div class="rr-btns"><a class="rr-cta" href="/free-estimate">Get a free estimate</a><a class="rr-ghost" href="${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a></div></div>`;
 
-const footer = `<footer class="rr-foot"><div><b>${esc(BIZ.legalName)}</b>Jacksonville's hardscape contractor since ${esc(BIZ.since)}. Licensed &amp; insured${BIZ.licence ? ` · Licence #${esc(BIZ.licence)}` : ''}.<br>${esc(BIZ.warranty)}.</div>
+const footer = `<footer class="rr-foot"><div><b>${esc(BIZ.legalName)}</b>Jacksonville's hardscape contractor since ${esc(BIZ.since)}. Licensed &amp; insured${BIZ.licence ? ` · License #${esc(BIZ.licence)}` : ''}.<br>${esc(BIZ.warranty)}.</div>
 <div><b>Contact</b><a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a><br><a href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a><br>${esc(BIZ.hours)}</div>
 <div><b>Service areas</b>${AREAS.slice(0, 8).map(esc).join(' · ')}</div>
-<div class="fine"><span>© ${new Date().getFullYear()} ${esc(BIZ.legalName)}</span><span>For property owners only. We don't take vendor solicitations.</span></div></footer>`;
+<div class="fine"><span>© ${new Date().getFullYear()} ${esc(BIZ.legalName)}</span><span>We don't accept vendor sales solicitations through our estimate request.</span></div></footer>`;
 
 function page({ path, title, desc, body, schema, noindex }) {
   const canonical = BIZ.url + (path === '/' ? '/' : path);
@@ -54,7 +58,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(BIZ.name)}">
 <meta property="og:url" content="${canonical}">
-<meta name="theme-color" content="#1f2a33">
+<meta name="theme-color" content="#1a0e2e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +79,7 @@ ${footer}
 `;
 }
 
+const video = (v) => `<figure class="rr-vid${v.wide ? ' wide' : ''}" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${esc(v.title)}</figcaption></figure>`;
 const svcCards = (list) => `<div class="rr-svc">${list.map((s) => `<a class="card" href="/services/${s.id}">${photo({ ...s, caption: '', where: '' })}<div class="b"><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="more">See more →</span></div></a>`).join('')}</div>`;
 const areaChips = `<div class="rr-areas">${AREAS.map((a) => `<span>${esc(a)}</span>`).join('')}</div>`;
 
@@ -124,8 +129,8 @@ ${photo(SERVICES[0], 'tall')}</section>
 <section class="rr-sec"><p class="rr-kick">What we build</p><h2 class="sec">Hardscapes for the whole property</h2>${svcCards(SERVICES)}</section>
 <section class="rr-sec" style="padding-top:0"><div class="rr-two">${REVIEWS.length
     ? `<div style="display:grid;gap:12px">${REVIEWS.slice(0, 3).map((r) => `<div class="rr-quote"><p>“${esc(r.text)}”</p><small>${esc(r.who)}${r.project ? ` · ${esc(r.project)}` : ''}</small></div>`).join('')}</div>`
-    : photo(GALLERY[3])}
-<div><p class="rr-kick">Why homeowners call Randy</p><h2 class="sec">Grown on referrals, not advertising</h2><p style="color:var(--rr-muted);margin:10px 0 0">Randy arrived in Jacksonville in 2002 from custom cabinetry and ran crews for a landscape design firm before starting his own company. Most new work still comes from past customers and the suppliers who know his work.</p><p style="margin:14px 0 0"><a href="/about">Read our story</a></p></div></div></section>
+    : photo(GALLERY.find((g) => g.photo === 'clay-paver-covered-patio-palencia.jpg') || GALLERY[0])}
+<div><p class="rr-kick">Why homeowners call Randy</p><h2 class="sec">Grown on referrals, not advertising</h2><p style="color:var(--rr-muted);margin:10px 0 0">Randy is a veteran who arrived in Jacksonville in 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design firm before starting his own company. Most new work still comes from past customers and the suppliers who know his work.</p><p style="margin:14px 0 0"><a href="/about">Read our story</a></p></div></div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">How it works</p><h2 class="sec">From first call to finished patio</h2><div class="rr-steps"><div><b>Tell us the project</b><span>Online or by phone. Reply within a business day.</span></div><div><b>Free site visit</b><span>Randy measures and checks the soil and drainage.</span></div><div><b>Clear written quote</b><span>Materials, layout and price, line by line.</span></div><div><b>Built and warrantied</b><span>Up to 5 years on craftsmanship.</span></div></div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Common questions</p><h2 class="sec">Straight answers</h2>${faqList(FAQS.slice(0, 6))}<p style="margin:16px 0 0"><a href="/faq">All questions</a></p></section>${band}`,
@@ -136,13 +141,15 @@ pages.push({
   path: '/services',
   title: `Hardscape services in Northeast Florida | ${BIZ.name}`,
   desc: 'New installs, remodels and repairs: paver driveways, pool decks, patios, outdoor kitchens, fire pits, walls, cleaning and sealing.',
-  body: `<section class="rr-sec"><p class="rr-kick">Services</p><h1 class="pg">New installs, remodels and repairs</h1><p class="lead">Everything from a full paver driveway to re-levelling a few sunken pavers. Each service has its own page with details and a quote button.</p>${svcCards(SERVICES)}
+  body: `<section class="rr-sec"><p class="rr-kick">Services</p><h1 class="pg">New installs, remodels and repairs</h1><p class="lead">Everything from a full paver driveway to re-leveling a few sunken pavers. Each service has its own page with details and a quote button.</p>${svcCards(SERVICES)}
 <div class="rr-slot" style="margin-top:22px">${esc(ALSO)}</div></section>${band}`,
 });
 
 // One page per service
 for (const s of SERVICES) {
-  const related = GALLERY.filter((g) => g.pattern === s.pattern).slice(0, 3);
+  const related = GALLERY.filter((g) => g.svc === s.id).slice(0, 6);
+  const featured = VIDEOS.filter((v) => v.svc === s.id && v.feature);
+  const vids = VIDEOS.filter((v) => v.svc === s.id && !v.feature);
   pages.push({
     path: `/services/${s.id}`,
     title: `${s.name} in Jacksonville and Northeast Florida | ${BIZ.name}`,
@@ -152,8 +159,10 @@ for (const s of SERVICES) {
 <ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
 <div class="rr-btns" style="margin-top:20px"><a class="rr-cta" href="/free-estimate?type=${encodeURIComponent(s.type)}">Get a free estimate</a><a class="rr-ghost" href="${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a></div>
 <div class="rr-badges"><span>Free site visit and written quote</span><span>${esc(BIZ.warranty)}</span></div></div>
-${photo(s, 'tall')}</div></section>
-<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Recent work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>
+${photo(s, s.wide ? 'wide' : s.small ? 'tall small' : 'tall')}</div></section>
+${featured.map((v) => `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Watch</p><h2 class="sec">${esc(v.title)}</h2><div class="rr-feature">${video({ ...v, title: v.title })}</div></section>`).join('')}
+${related.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Our work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>` : ''}
+${vids.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Video</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${vids.map(video).join('')}</div></section>` : ''}
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">${esc(s.name)} across Northeast Florida</h2>${areaChips}</section>${band}`,
   });
 }
@@ -163,18 +172,19 @@ const cats = ['All', ...new Set(GALLERY.map((g) => g.cat))];
 pages.push({
   path: '/projects',
   title: `Projects around Northeast Florida | ${BIZ.name}`,
-  desc: 'Recent paver driveways, patios, pool decks and specialty stone work in Jacksonville, St. Johns, Clay County and Nassau County.',
-  body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Recent work around Northeast Florida</h1>
+  desc: 'Paver driveways, patios, pool decks and specialty stone work in Jacksonville, St. Johns, Clay County and Nassau County.',
+  body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Our work around Northeast Florida</h1>
 <div class="rr-filter" role="group" aria-label="Filter projects">${cats.map((c, i) => `<button type="button" data-gf="${esc(c)}" class="${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div>
-<div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>${band}`,
+<div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>
+${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Videos</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${VIDEOS.map(video).join('')}</div></section>` : ''}${band}`,
 });
 
 // Materials
 pages.push({
   path: '/materials',
-  title: `Pavers, travertine, marble and porcelain | ${BIZ.name}`,
-  desc: 'Concrete pavers, brick and clay, travertine, natural marble and large-format porcelain, installed on the right base for Florida soil.',
-  body: `<section class="rr-sec"><p class="rr-kick">Specialty materials</p><h1 class="pg">Premium natural stone and porcelain</h1><p class="lead">Randy's soil know-how matters most with stone: the right base keeps a heavy slab flat for decades.</p>
+  title: `Materials: travertine, marble, pavers and porcelain | ${BIZ.name}`,
+  desc: 'Travertine and natural marble, plus concrete pavers, brick and clay and large-format porcelain, installed on the right base for Florida soil.',
+  body: `<section class="rr-sec"><p class="rr-kick">Travertine, marble and more</p><h1 class="pg">Materials</h1><p class="lead">Randy's soil know-how matters most with stone: the right base keeps a heavy slab flat for decades.</p>
 <div class="rr-mat">${MATERIALS.map((m) => `<div>${photo({ ...m, caption: '' })}<b>${esc(m.name)}</b><p>${esc(m.text)}</p></div>`).join('')}</div></section>${band}`,
 });
 
@@ -184,10 +194,10 @@ pages.push({
   title: `About ${BIZ.name} | Hardscape contractor in Jacksonville, FL`,
   desc: 'Randy Metzger has built paver driveways, patios and pool decks in Northeast Florida for over 20 years. The story of Randy & Ray\'s.',
   body: `<section class="rr-sec"><div class="rr-two"><div><p class="rr-kick">About</p><h1 class="pg">Two friends, one standard: when quality counts.</h1>
-<p style="color:var(--rr-muted)">Randy Metzger came to Jacksonville in September 2002 with a background in custom cabinetry. He ran crews for a landscape design company, and when it closed he started his own hardscape business with his longtime friend Ray Proctor, who kept his corporate career while co-owning. Since 2021 Randy has run the company on his own.</p>
+<p style="color:var(--rr-muted)">Randy Metzger is a veteran who came to Jacksonville in September 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design company, and when it closed he started his own hardscape business with his longtime friend Ray Proctor in 2003. Ray kept his corporate career while co-owning. Since 2021 Randy has run the company on his own.</p>
 <p style="color:var(--rr-muted)">For years the company grew entirely on referrals, first from the suppliers who saw the work, then from the homeowners who lived with it.</p>
 <div class="rr-badges"><span>Licensed &amp; insured</span><span>${esc(BIZ.warranty)}</span><span>${esc(BIZ.hours)}</span></div></div>
-${photo({ pattern: 'p-trav', photo: '', caption: '', where: '' }, 'tall')}</div></section>
+${photo({ pattern: 'p-trav', photo: 'laying-pavers-by-hand.jpg', alt: 'Setting clay pavers by hand with a rubber mallet', caption: '' }, 'tall')}</div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>${band}`,
 });
 
@@ -204,7 +214,7 @@ pages.push({
   path: '/free-estimate',
   title: `Get a free estimate | ${BIZ.name}`,
   desc: 'Tell us about your driveway, patio or pool deck. It takes about a minute and Randy replies within one business day.',
-  body: `<section class="rr-sec"><div class="rr-two" style="align-items:start"><div><p class="rr-kick">Free estimate</p><h1 class="pg">Tell us about your project</h1><p style="color:var(--rr-muted)">Takes about a minute. Randy replies within one business day, Monday to Friday. For property owners only; we don't take vendor solicitations.</p>
+  body: `<section class="rr-sec"><div class="rr-two" style="align-items:start"><div><p class="rr-kick">Free estimate</p><h1 class="pg">Tell us about your project</h1><p style="color:var(--rr-muted)">Takes about a minute. Randy replies within one business day, Monday to Friday. We don't accept vendor sales solicitations through our estimate request.</p>
 <div class="rr-badges" style="flex-direction:column;gap:8px"><span>No obligation, no pressure</span><span>Site visit and written quote are free</span><span>Or call <a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a></span></div></div>
 <form class="rr-form" id="qform" method="post" action="/api/quote" novalidate>
 <div id="qsteps">
@@ -282,7 +292,7 @@ const llms = `# ${BIZ.legalName}
 - Based in: ${BIZ.city}, Florida
 - Reply to every request within one business day
 - Free estimate form: ${BIZ.url}/free-estimate
-- Licensed and insured${BIZ.licence ? `, licence #${BIZ.licence}` : ''}
+- Licensed and insured${BIZ.licence ? `, license #${BIZ.licence}` : ''}
 
 ## Service areas
 
