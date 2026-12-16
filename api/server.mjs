@@ -3,6 +3,7 @@
 // and lets you into /admin without signing in.
 import express from 'express';
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.mjs';
 import { memoryStore, firestoreStore } from './store.mjs';
@@ -33,7 +34,18 @@ const app = createApp({ store, verifyToken, adminEmails, devMode, firebase });
 
 if (devMode) {
   const dist = fileURLToPath(new URL('../web/dist', import.meta.url));
-  if (existsSync(dist)) app.use(express.static(dist, { extensions: ['html'] }));
+  if (existsSync(dist)) {
+    // Match Firebase Hosting's clean URLs: /services serves services.html even
+    // though a services/ folder also exists, and /404.html is the not-found page.
+    app.use((req, res, next) => {
+      const clean = req.path.replace(/\/+$/, '');
+      if (clean && !/\.[a-z0-9]+$/i.test(clean) && existsSync(join(dist, `${clean}.html`))) req.url = `${clean}.html`;
+      else if (clean && existsSync(join(dist, clean, 'index.html'))) req.url = `${clean}/index.html`;
+      next();
+    });
+    app.use(express.static(dist, { extensions: ['html'], redirect: false }));
+    app.use((req, res) => res.status(404).sendFile(join(dist, '404.html')));
+  }
 }
 
 const port = Number(process.env.PORT) || 8080;
