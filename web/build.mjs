@@ -12,8 +12,9 @@ const patterns = readFileSync(join(here, 'src/patterns.svg.inc'), 'utf8');
 const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects'], ['/materials', 'Materials'], ['/about', 'About']];
 
 // Captions show the project type only, no location.
-function photo({ pattern, photo: file, caption }, cls = '') {
-  const alt = caption || '';
+// `alt` describes the photo for Google and screen readers; it is not shown on the page.
+function photo({ pattern, photo: file, caption, alt: altText }, cls = '') {
+  const alt = altText || caption || '';
   const inner = file
     ? `<img src="/images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`
     : `<svg class="tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pattern})"/><rect width="100%" height="100%" fill="url(#g-sky)"/></svg>`;
@@ -102,7 +103,7 @@ ${photo(SERVICES[0], 'tall')}</section>
 <section class="rr-sec"><p class="rr-kick">What we build</p><h2 class="sec">Hardscapes for the whole property</h2>${svcCards(SERVICES)}</section>
 <section class="rr-sec" style="padding-top:0"><div class="rr-two">${REVIEWS.length
     ? `<div style="display:grid;gap:12px">${REVIEWS.slice(0, 3).map((r) => `<div class="rr-quote"><p>“${esc(r.text)}”</p><small>${esc(r.who)}${r.project ? ` · ${esc(r.project)}` : ''}</small></div>`).join('')}</div>`
-    : photo(GALLERY.find((g) => g.photo === 'patio-clay-1.jpg') || GALLERY[0])}
+    : photo(GALLERY.find((g) => g.photo === 'clay-paver-covered-patio.jpg') || GALLERY[0])}
 <div><p class="rr-kick">Why homeowners call Randy</p><h2 class="sec">Grown on referrals, not advertising</h2><p style="color:var(--rr-muted);margin:10px 0 0">Randy is a veteran who arrived in Jacksonville in 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design firm before starting his own company. Most new work still comes from past customers and the suppliers who know his work.</p><p style="margin:14px 0 0"><a href="/about">Read our story</a></p></div></div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">How it works</p><h2 class="sec">From first call to finished patio</h2><div class="rr-steps"><div><b>Tell us the project</b><span>Online or by phone. Reply within a business day.</span></div><div><b>Free site visit</b><span>Randy measures and checks the soil and drainage.</span></div><div><b>Clear written quote</b><span>Materials, layout and price, line by line.</span></div><div><b>Built and warrantied</b><span>Up to 5 years on craftsmanship.</span></div></div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>${band}`,
@@ -164,7 +165,7 @@ pages.push({
 <p style="color:var(--rr-muted)">Randy Metzger is a veteran who came to Jacksonville in September 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design company, and when it closed he started his own hardscape business with his longtime friend Ray Proctor, who kept his corporate career while co-owning. Since 2021 Randy has run the company on his own.</p>
 <p style="color:var(--rr-muted)">For years the company grew entirely on referrals, first from the suppliers who saw the work, then from the homeowners who lived with it.</p>
 <div class="rr-badges"><span>Licensed &amp; insured</span><span>${esc(BIZ.warranty)}</span><span>${esc(BIZ.hours)}</span></div></div>
-${photo({ pattern: 'p-trav', photo: 'about-laying-pavers.jpg', caption: '' }, 'tall')}</div></section>
+${photo({ pattern: 'p-trav', photo: 'laying-pavers-by-hand.jpg', alt: 'Setting clay pavers by hand with a rubber mallet', caption: '' }, 'tall')}</div></section>
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">Serving all of Northeast Florida</h2>${areaChips}</section>${band}`,
 });
 
