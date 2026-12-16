@@ -24,7 +24,7 @@ function photo({ pattern, photo: file, caption, alt: altText, label, labelNote }
   return `<figure class="photo ${cls}" style="margin:0">${inner}${cap}</figure>`;
 }
 
-const logo = `<a class="rr-logo" href="/" aria-label="${esc(BIZ.name)} home"><svg class="lm" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1f2a33"/><rect x="5" y="5" width="11" height="5.5" rx="1" fill="#b5532f"/><rect x="18" y="5" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="12.5" width="5" height="5.5" rx="1" fill="#e4dccd"/><rect x="12" y="12.5" width="11" height="5.5" rx="1" fill="#b5532f"/><rect x="25" y="12.5" width="4" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="20" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="18" y="20" width="11" height="5.5" rx="1" fill="#b5532f"/></svg><span class="lw"><b>${esc(BIZ.name)}</b><small>${esc(BIZ.tagline)}</small></span></a>`;
+const logo = `<a class="rr-logo" href="/" aria-label="${esc(BIZ.name)} home"><svg class="lm" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1a1a18"/><rect x="5" y="5" width="11" height="5.5" rx="1" fill="#d4a851"/><rect x="18" y="5" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="12.5" width="5" height="5.5" rx="1" fill="#e4dccd"/><rect x="12" y="12.5" width="11" height="5.5" rx="1" fill="#d4a851"/><rect x="25" y="12.5" width="4" height="5.5" rx="1" fill="#e4dccd"/><rect x="5" y="20" width="11" height="5.5" rx="1" fill="#e4dccd"/><rect x="18" y="20" width="11" height="5.5" rx="1" fill="#d4a851"/></svg><span class="lw"><b>${esc(BIZ.name)}</b><small>${esc(BIZ.tagline)}</small></span></a>`;
 
 function header(path) {
   const on = (href) => (href === '/' ? path === '/' : path.startsWith(href)) ? ' class="on" aria-current="page"' : '';
@@ -57,7 +57,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
-<meta name="theme-color" content="#1f2a33">
+<meta name="theme-color" content="#1a0e2e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
