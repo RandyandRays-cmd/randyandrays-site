@@ -137,7 +137,7 @@ for (const s of SERVICES) {
 <div class="rr-badges"><span>Free site visit and written quote</span><span>${esc(BIZ.warranty)}</span></div></div>
 ${photo(s, s.wide ? 'wide' : s.small ? 'tall small' : 'tall')}</div></section>
 ${featured.map((v) => `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Watch</p><h2 class="sec">${esc(v.title)}</h2><div class="rr-feature">${video({ ...v, title: v.title })}</div></section>`).join('')}
-${related.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Recent work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>` : ''}
+${related.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Our work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>` : ''}
 ${vids.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Video</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${vids.map(video).join('')}</div></section>` : ''}
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">${esc(s.name)} across Northeast Florida</h2>${areaChips}</section>${band}`,
   });
@@ -148,8 +148,8 @@ const cats = ['All', ...new Set(GALLERY.map((g) => g.cat))];
 pages.push({
   path: '/projects',
   title: `Projects around Northeast Florida | ${BIZ.name}`,
-  desc: 'Recent paver driveways, patios, pool decks and specialty stone work in Jacksonville, St. Johns, Clay County and Nassau County.',
-  body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Recent work around Northeast Florida</h1>
+  desc: 'Paver driveways, patios, pool decks and specialty stone work in Jacksonville, St. Johns, Clay County and Nassau County.',
+  body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Our work around Northeast Florida</h1>
 <div class="rr-filter" role="group" aria-label="Filter projects">${cats.map((c, i) => `<button type="button" data-gf="${esc(c)}" class="${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div>
 <div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>
 ${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Videos</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${VIDEOS.map(video).join('')}</div></section>` : ''}${band}`,
