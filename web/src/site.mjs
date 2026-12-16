@@ -151,6 +151,7 @@ export const GALLERY = [
   { cat: 'Commercial', svc: '', pattern: 'p-herring', photo: 'commercial-paver-walkway-st-johns.jpg', alt: 'Commercial paver walkway under a white arched arbor in St. Johns, FL', caption: 'Commercial paver walkway' },
   { cat: 'Commercial', svc: '', pattern: 'p-herring', photo: 'commercial-paver-plaza-st-johns.jpg', alt: 'Octagonal commercial paver plaza joining concrete walks in St. Johns, FL', caption: 'Commercial paver plaza' },
   { cat: 'Cleaning and sealing', svc: '', pattern: 'p-herring', photo: 'paver-sealing-in-progress.jpg', alt: 'Paver driveway being sealed, with the sealed section darker and richer than the unsealed section', caption: 'Sealing in progress' },
+  { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'backyard-renovation-before-after.jpg', alt: 'Aerial before and after of a complete backyard renovation: lawn and stepping stones replaced with a stone patio, steps, path and pergola', caption: 'Complete backyard renovation, before and after' },
   { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-before-after-clay-county.jpg', alt: 'Backyard patio before and after: bare sand replaced with pavers in Clay County, FL', caption: 'Patio, before and after' },
   { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-before-after-2-st-augustine.jpg', alt: 'Patio before and after: stepping stones replaced with a paver patio in St. Augustine, FL', caption: 'Patio, before and after' },
 ];
