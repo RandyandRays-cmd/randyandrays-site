@@ -85,7 +85,7 @@ export const SERVICES = [
     id: 'walls', name: 'Retaining and sitting walls', type: 'Wall', pattern: 'p-bond', photo: 'fire-pit-circular-sitting-wall-middleburg.jpg', alt: 'Round fire pit inside a circular block sitting wall with capped columns in Middleburg, FL',
     caption: 'Fire pit with sitting wall', where: 'Fleming Island',
     short: 'Decorative and retaining walls that hold grade and give guests a seat.',
-    intro: 'A wall can hold back a slope, frame a patio or give a dozen guests somewhere to sit. We build both retaining walls and decorative sitting walls.',
+    intro: 'A wall can hold back a slope, frame a patio or give a dozen guests somewhere to sit. We build both retaining walls and decorative sitting walls. Sitting walls make a great addition to your patio.',
     points: [
       'Retaining walls that hold grade and manage water behind them',
       'Sitting walls around patios and fire pits',
