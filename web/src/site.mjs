@@ -52,7 +52,8 @@ export const SERVICES = [
     points: [
       'Travertine and light-colored pavers that stay cooler in direct sun',
       'Slip-resistant surfaces and coping around the pool edge',
-      'Remodels over or in place of an old deck',
+      'Remodeling over an existing deck',
+      'New pool deck installation for new construction as well',
       'Drainage planned so water runs away from the house',
     ],
   },
