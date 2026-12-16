@@ -70,8 +70,8 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'outdoor-kitchens', name: 'Outdoor kitchens and fire pits', type: 'Outdoor kitchen or fire pit', pattern: 'p-basket', photo: 'paver-patio-fire-pit-pergola.jpg', alt: 'Raised paver patio with a fire pit, curved sitting wall and pergola',
-    caption: 'Fire pit, sitting wall and pergola', where: 'Nocatee',
+    id: 'outdoor-kitchens', name: 'Outdoor kitchens and fire pits', type: 'Outdoor kitchen or fire pit', pattern: 'p-basket', photo: 'outdoor-kitchen-grill-side-burner.jpg', alt: 'Outdoor kitchen with a built-in grill and side burner, stone veneer and granite countertop',
+    caption: 'Outdoor kitchen with built-in grill', where: 'Nocatee',
     short: 'Built-in grills, countertops, fire pits and fireplaces.',
     intro: 'Cooking and sitting outside is most of the year here. We build the kitchen, the fire feature and the paving around them as one project, so everything lines up.',
     points: [
@@ -124,6 +124,9 @@ export const GALLERY = [
   { cat: 'Patios', svc: 'patios', pattern: 'p-porc', photo: 'large-format-porcelain-patio-raised-brick-edge.jpg', alt: 'Raised large-format porcelain patio with a brick edge beside a two-story home', caption: 'Large-format porcelain patio' },
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-sitting-wall-jacksonville.jpg', alt: 'Curved paver patio with a sitting wall along a fenced backyard in Jacksonville, FL', caption: 'Paver patio with sitting wall' },
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'clay-paver-covered-patio-palencia.jpg', alt: 'Red clay pavers in a herringbone pattern on a covered patio in Palencia, St. Johns, FL', caption: 'Clay paver patio' },
+  { cat: 'Outdoor kitchens', svc: 'outdoor-kitchens', pattern: 'p-basket', photo: 'outdoor-kitchen-built-in-grill-stone-veneer.jpg', alt: 'Outdoor kitchen island with a built-in grill, split-face stone veneer and granite top', caption: 'Outdoor kitchen with stone veneer' },
+  { cat: 'Outdoor kitchens', svc: 'outdoor-kitchens', pattern: 'p-basket', photo: 'outdoor-kitchen-sink-grill.jpg', alt: 'Outdoor kitchen with a sink, granite countertops and a built-in grill on a paver floor', caption: 'Outdoor kitchen with sink and grill' },
+  { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-bond', photo: 'paver-patio-fire-pit-pergola.jpg', alt: 'Raised paver patio with a fire pit, curved sitting wall and pergola', caption: 'Fire pit, sitting wall and pergola' },
   { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-bond', photo: 'paver-patio-fire-pit-lake-fernandina-beach.jpg', alt: 'Paver patio with a round fire pit and seat wall facing a lake in Fernandina Beach, FL', caption: 'Paver patio and fire pit' },
   { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-bond', photo: 'paver-patio-fire-pit-lighting-nassau-county.jpg', alt: 'Large paver patio with a fire pit, seat walls and outdoor lighting in Nassau County, FL', caption: 'Fire pit patio with lighting' },
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-covered-porch-st-johns.jpg', alt: 'Paver patio extending from a covered back porch in St. Johns, FL', caption: 'Paver patio' },
