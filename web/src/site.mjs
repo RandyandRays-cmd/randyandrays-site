@@ -160,6 +160,7 @@ export const GALLERY = [
 // service page named in `svc`. `wide: true` for a landscape video.
 export const VIDEOS = [
   { id: 'mRWsvPnzn6o', title: 'Huge transformation of a driveway and deck', svc: 'driveways', wide: true },
+  { id: 'eoLTZ1e9M5g', title: 'Secret Garden', svc: '', wide: true },
   { id: 'P_TjHwO681Q', title: 'Travertine installation walk-through', svc: '' },
 ];
 
