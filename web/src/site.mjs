@@ -96,8 +96,8 @@ export const SERVICES = [
   {
     id: 'cleaning-sealing', name: 'Cleaning, sealing and repairs', type: 'Cleaning or sealing', pattern: 'p-herring', photo: 'paver-sealing-in-progress.jpg', alt: 'Paver driveway being sealed, with the sealed section darker and richer than the unsealed section', small: true,
     caption: 'Sealing in progress', where: 'Lake Asbury, Clay County',
-    short: 'Pressure washing, efflorescence removal, sealing, re-leveling and joint sand. No job too small.',
-    intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. No job is too small. Sealing your pavers extends their life, and a cleaning once or twice a year protects them for years to come.',
+    short: 'Pressure washing, efflorescence removal, sealing, re-leveling and joint sand.',
+    intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. Sealing your pavers extends their life, and a cleaning once or twice a year protects them for years to come.',
     points: [
       'Pressure washing and removal of the white haze called efflorescence',
       'Sealing in a wet-look or matte finish, with UV protection',
