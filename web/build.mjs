@@ -41,7 +41,7 @@ const band = `<div class="rr-band"><div><h3>Planning a driveway, patio or pool d
 const footer = `<footer class="rr-foot"><div><b>${esc(BIZ.legalName)}</b>Jacksonville's hardscape contractor since ${esc(BIZ.since)}. Licensed &amp; insured${BIZ.licence ? ` · License #${esc(BIZ.licence)}` : ''}.<br>${esc(BIZ.warranty)}.</div>
 <div><b>Contact</b><a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a><br><a href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a><br>${esc(BIZ.hours)}</div>
 <div><b>Service areas</b>${AREAS.slice(0, 8).map(esc).join(' · ')}</div>
-<div class="fine"><span>© ${new Date().getFullYear()} ${esc(BIZ.legalName)}</span><span>For property owners only. We don't take vendor solicitations.</span></div></footer>`;
+<div class="fine"><span>© ${new Date().getFullYear()} ${esc(BIZ.legalName)}</span><span>We don't accept vendor sales solicitations through our estimate request.</span></div></footer>`;
 
 function page({ path, title, desc, body, schema, noindex }) {
   const canonical = BIZ.url + (path === '/' ? '/' : path);
@@ -182,7 +182,7 @@ pages.push({
   path: '/free-estimate',
   title: `Get a free estimate | ${BIZ.name}`,
   desc: 'Tell us about your driveway, patio or pool deck. It takes about a minute and Randy replies within one business day.',
-  body: `<section class="rr-sec"><div class="rr-two" style="align-items:start"><div><p class="rr-kick">Free estimate</p><h1 class="pg">Tell us about your project</h1><p style="color:var(--rr-muted)">Takes about a minute. Randy replies within one business day, Monday to Friday. For property owners only; we don't take vendor solicitations.</p>
+  body: `<section class="rr-sec"><div class="rr-two" style="align-items:start"><div><p class="rr-kick">Free estimate</p><h1 class="pg">Tell us about your project</h1><p style="color:var(--rr-muted)">Takes about a minute. Randy replies within one business day, Monday to Friday. We don't accept vendor sales solicitations through our estimate request.</p>
 <div class="rr-badges" style="flex-direction:column;gap:8px"><span>No obligation, no pressure</span><span>Site visit and written quote are free</span><span>Or call <a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a></span></div></div>
 <form class="rr-form" id="qform" method="post" action="/api/quote" novalidate>
 <div id="qsteps">

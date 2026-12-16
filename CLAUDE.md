@@ -24,6 +24,6 @@ Write like Randy talks to a homeowner on site: plain, direct, practical. Short s
 
 ## Facts
 
-Phone (904) 874-5800. Email randy@randyandrays.com. Hours Mon to Fri, 7:30am to 4:30pm. Up to a 5-year craftsmanship warranty. Reply within one business day. Property owners only, no vendor solicitations.
+Phone (904) 874-5800. Email randy@randyandrays.com. Hours Mon to Fri, 7:30am to 4:30pm. Up to a 5-year craftsmanship warranty. Reply within one business day. No vendor sales solicitations through the estimate request (homeowners, general contractors and commercial customers are all welcome).
 
 Open items for Randy: founding year (2003 on the old homepage, 2005 implied by the About story), licence number, real photos, real customer reviews.
