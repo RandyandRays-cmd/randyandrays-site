@@ -123,7 +123,7 @@ pages.push({
 
 // One page per service
 for (const s of SERVICES) {
-  const related = GALLERY.filter((g) => g.svc === s.id).slice(0, 3);
+  const related = GALLERY.filter((g) => g.svc === s.id).slice(0, 6);
   const vids = VIDEOS.filter((v) => v.svc === s.id);
   pages.push({
     path: `/services/${s.id}`,
