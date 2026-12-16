@@ -94,12 +94,10 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'cleaning-sealing', name: 'Cleaning, sealing and repairs', type: 'Cleaning or sealing', pattern: 'p-herring', photo: '',
-    label: 'Cleaning, Sealing & Repairs',
-    labelNote: 'Sealing your pavers extends their life. A cleaning once or twice a year protects them for years to come.',
-    caption: 'Re-sealed herringbone drive', where: 'Lake Asbury, Clay County',
+    id: 'cleaning-sealing', name: 'Cleaning, sealing and repairs', type: 'Cleaning or sealing', pattern: 'p-herring', photo: 'paver-sealing-in-progress.jpg', alt: 'Paver driveway being sealed, with the sealed section darker and richer than the unsealed section',
+    caption: 'Sealing in progress', where: 'Lake Asbury, Clay County',
     short: 'Pressure washing, efflorescence removal, sealing, re-leveling and joint sand. No job too small.',
-    intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. No job is too small.',
+    intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. No job is too small. Sealing your pavers extends their life, and a cleaning once or twice a year protects them for years to come.',
     points: [
       'Pressure washing and removal of the white haze called efflorescence',
       'Sealing in a wet-look or matte finish, with UV protection',
@@ -152,6 +150,7 @@ export const GALLERY = [
   { cat: 'Commercial', svc: '', pattern: 'p-herring', photo: 'commercial-paver-walkway-arbor-st-johns.jpg', alt: 'Commercial paver walkway under a white arbor in St. Johns, FL', caption: 'Commercial paver walkway' },
   { cat: 'Commercial', svc: '', pattern: 'p-herring', photo: 'commercial-paver-walkway-st-johns.jpg', alt: 'Commercial paver walkway under a white arched arbor in St. Johns, FL', caption: 'Commercial paver walkway' },
   { cat: 'Commercial', svc: '', pattern: 'p-herring', photo: 'commercial-paver-plaza-st-johns.jpg', alt: 'Octagonal commercial paver plaza joining concrete walks in St. Johns, FL', caption: 'Commercial paver plaza' },
+  { cat: 'Cleaning and sealing', svc: '', pattern: 'p-herring', photo: 'paver-sealing-in-progress.jpg', alt: 'Paver driveway being sealed, with the sealed section darker and richer than the unsealed section', caption: 'Sealing in progress' },
   { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-before-after-clay-county.jpg', alt: 'Backyard patio before and after: bare sand replaced with pavers in Clay County, FL', caption: 'Patio, before and after' },
   { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-before-after-2-st-augustine.jpg', alt: 'Patio before and after: stepping stones replaced with a paver patio in St. Augustine, FL', caption: 'Patio, before and after' },
 ];
