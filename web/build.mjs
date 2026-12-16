@@ -170,7 +170,7 @@ pages.push({
   title: `About ${BIZ.name} | Hardscape contractor in Jacksonville, FL`,
   desc: 'Randy Metzger has built paver driveways, patios and pool decks in Northeast Florida for over 20 years. The story of Randy & Ray\'s.',
   body: `<section class="rr-sec"><div class="rr-two"><div><p class="rr-kick">About</p><h1 class="pg">Two friends, one standard: when quality counts.</h1>
-<p style="color:var(--rr-muted)">Randy Metzger is a veteran who came to Jacksonville in September 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design company, and when it closed he started his own hardscape business with his longtime friend Ray Proctor, who kept his corporate career while co-owning. Since 2021 Randy has run the company on his own.</p>
+<p style="color:var(--rr-muted)">Randy Metzger is a veteran who came to Jacksonville in September 2002 with a background in custom cabinetry and construction. He ran crews for a landscape design company, and when it closed he started his own hardscape business with his longtime friend Ray Proctor in 2003. Ray kept his corporate career while co-owning. Since 2021 Randy has run the company on his own.</p>
 <p style="color:var(--rr-muted)">For years the company grew entirely on referrals, first from the suppliers who saw the work, then from the homeowners who lived with it.</p>
 <div class="rr-badges"><span>Licensed &amp; insured</span><span>${esc(BIZ.warranty)}</span><span>${esc(BIZ.hours)}</span></div></div>
 ${photo({ pattern: 'p-trav', photo: 'laying-pavers-by-hand.jpg', alt: 'Setting clay pavers by hand with a rubber mallet', caption: '' }, 'tall')}</div></section>

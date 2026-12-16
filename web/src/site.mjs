@@ -10,7 +10,7 @@ export const BIZ = {
   email: 'randy@randyandrays.com',
   hours: 'Mon to Fri, 7:30am to 4:30pm',
   url: 'https://randyandrays.com',
-  // Randy to confirm: the old homepage says 2003, the About story implies 2005.
+  // Confirmed by Randy: he and Ray Proctor started the business in 2003.
   since: '2003',
   // Randy to add his licence number. Leave empty to show "Licensed & insured" only.
   licence: '',
