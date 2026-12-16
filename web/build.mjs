@@ -38,7 +38,7 @@ function header(path) {
 
 const band = `<div class="rr-band"><div><h3>Planning a driveway, patio or pool deck?</h3><p>Tell us about it. Randy replies within one business day.</p></div><div class="rr-btns"><a class="rr-cta" href="/free-estimate">Get a free estimate</a><a class="rr-ghost" href="${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a></div></div>`;
 
-const footer = `<footer class="rr-foot"><div><b>${esc(BIZ.legalName)}</b>Jacksonville's hardscape contractor since ${esc(BIZ.since)}. Licensed &amp; insured${BIZ.licence ? ` · Licence #${esc(BIZ.licence)}` : ''}.<br>${esc(BIZ.warranty)}.</div>
+const footer = `<footer class="rr-foot"><div><b>${esc(BIZ.legalName)}</b>Jacksonville's hardscape contractor since ${esc(BIZ.since)}. Licensed &amp; insured${BIZ.licence ? ` · License #${esc(BIZ.licence)}` : ''}.<br>${esc(BIZ.warranty)}.</div>
 <div><b>Contact</b><a href="${BIZ.phoneHref}">${esc(BIZ.phone)}</a><br><a href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a><br>${esc(BIZ.hours)}</div>
 <div><b>Service areas</b>${AREAS.slice(0, 8).map(esc).join(' · ')}</div>
 <div class="fine"><span>© ${new Date().getFullYear()} ${esc(BIZ.legalName)}</span><span>For property owners only. We don't take vendor solicitations.</span></div></footer>`;
@@ -117,7 +117,7 @@ pages.push({
   path: '/services',
   title: `Hardscape services in Northeast Florida | ${BIZ.name}`,
   desc: 'New installs, remodels and repairs: paver driveways, pool decks, patios, outdoor kitchens, fire pits, walls, cleaning and sealing.',
-  body: `<section class="rr-sec"><p class="rr-kick">Services</p><h1 class="pg">New installs, remodels and repairs</h1><p class="lead">Everything from a full paver driveway to re-levelling a few sunken pavers. Each service has its own page with details and a quote button.</p>${svcCards(SERVICES)}
+  body: `<section class="rr-sec"><p class="rr-kick">Services</p><h1 class="pg">New installs, remodels and repairs</h1><p class="lead">Everything from a full paver driveway to re-leveling a few sunken pavers. Each service has its own page with details and a quote button.</p>${svcCards(SERVICES)}
 <div class="rr-slot" style="margin-top:22px">${esc(ALSO)}</div></section>${band}`,
 });
 

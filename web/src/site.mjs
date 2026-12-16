@@ -37,12 +37,12 @@ export const SERVICES = [
     id: 'driveways', name: 'Paver driveways', type: 'Paver driveway', pattern: 'p-herring', photo: 'curved-paver-driveway-ponte-vedra.jpg', alt: 'Curved concrete paver driveway leading to a three-car garage in Ponte Vedra, FL',
     caption: 'Paver driveway', where: 'Orange Park',
     short: 'New installs, replacements, extensions and repairs in concrete pavers, brick or travertine.',
-    intro: 'A paver driveway takes turning tyres, Florida rain and summer heat every day. It lasts when the base under it is dug, compacted and drained properly, and that is where we spend our time.',
+    intro: 'A paver driveway takes turning tires, Florida rain and summer heat every day. It lasts when the base under it is dug, compacted and drained properly, and that is where we spend our time.',
     points: [
       'New driveways, full replacements of cracked concrete, and extensions to widen what you have',
       'Concrete pavers, brick, clay or travertine, in the pattern and border you choose',
       'Base dug out and compacted in layers so the surface stays flat',
-      'Repairs and re-levelling for sunken or shifted pavers',
+      'Repairs and re-leveling for sunken or shifted pavers',
     ],
   },
   {
@@ -51,7 +51,7 @@ export const SERVICES = [
     short: 'Slip-resistant, heat-tolerant decks, new or remodelled. Travertine stays cool in full sun.',
     intro: 'A pool deck has to be comfortable under bare feet, grip when it is wet and shed water away from the pool and the house. We build new decks and remodel tired ones.',
     points: [
-      'Travertine and light-coloured pavers that stay cooler in direct sun',
+      'Travertine and light-colored pavers that stay cooler in direct sun',
       'Slip-resistant surfaces and coping around the pool edge',
       'Remodels over or in place of an old deck',
       'Drainage planned so water runs away from the house',
@@ -98,13 +98,13 @@ export const SERVICES = [
     label: 'Cleaning, Sealing & Repairs',
     labelNote: 'Sealing your pavers extends their life. A cleaning once or twice a year protects them for years to come.',
     caption: 'Re-sealed herringbone drive', where: 'Lake Asbury, Clay County',
-    short: 'Pressure washing, efflorescence removal, sealing, re-levelling and joint sand. No job too small.',
+    short: 'Pressure washing, efflorescence removal, sealing, re-leveling and joint sand. No job too small.',
     intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. No job is too small.',
     points: [
       'Pressure washing and removal of the white haze called efflorescence',
       'Sealing in a wet-look or matte finish, with UV protection',
-      'Fresh joint sand, stabilised so weeds and ants stay out',
-      'Re-levelling sunken or lifted pavers',
+      'Fresh joint sand, stabilized so weeds and ants stay out',
+      'Re-leveling sunken or lifted pavers',
     ],
   },
 ];
@@ -152,12 +152,12 @@ export const VIDEOS = [
 ];
 
 export const MATERIALS = [
-  { pattern: 'p-herring', photo: 'concrete-pavers-herringbone-border.jpg', alt: 'Concrete pavers in herringbone with a contrasting border', name: 'Concrete pavers', text: 'The most popular choice. Endless colours and patterns.' },
-  { pattern: 'p-bond', photo: 'clay-pavers-herringbone.jpg', alt: 'Traditional 4x8 clay pavers in a herringbone pattern', name: 'Brick and clay', text: 'Classic colour that deepens with age.' },
+  { pattern: 'p-herring', photo: 'concrete-pavers-herringbone-border.jpg', alt: 'Concrete pavers in herringbone with a contrasting border', name: 'Concrete pavers', text: 'The most popular choice. Endless colors and patterns.' },
+  { pattern: 'p-bond', photo: 'clay-pavers-herringbone.jpg', alt: 'Traditional 4x8 clay pavers in a herringbone pattern', name: 'Brick and clay', text: 'Classic color that deepens with age.' },
   { pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', name: 'Travertine', text: 'Natural stone that stays cool in direct sun. Pool decks, patios, drives.' },
   { pattern: 'p-marble', photo: '', name: 'Natural marble', text: 'Every slab unique. Patios, walkways and entries.' },
   { pattern: 'p-porc', photo: '', name: 'Large-format porcelain', text: 'Resists stains, fading and humidity. Clean modern look.' },
-  { pattern: 'p-basket', photo: '', name: 'Sealing', text: 'Wet-look or matte, with joint sand stabilisation and UV protection.' },
+  { pattern: 'p-basket', photo: '', name: 'Sealing', text: 'Wet-look or matte, with joint sand stabilization and UV protection.' },
 ];
 
 // Real customer reviews go here, for example:
