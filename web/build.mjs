@@ -134,7 +134,7 @@ for (const s of SERVICES) {
 <ul class="ticks">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
 <div class="rr-btns" style="margin-top:20px"><a class="rr-cta" href="/free-estimate?type=${encodeURIComponent(s.type)}">Get a free estimate</a><a class="rr-ghost" href="${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a></div>
 <div class="rr-badges"><span>Free site visit and written quote</span><span>${esc(BIZ.warranty)}</span></div></div>
-${photo(s, 'tall')}</div></section>
+${photo(s, s.wide ? 'wide' : 'tall')}</div></section>
 ${related.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Recent work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>` : ''}
 ${vids.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Video</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${vids.map(video).join('')}</div></section>` : ''}
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">${esc(s.name)} across Northeast Florida</h2>${areaChips}</section>${band}`,
