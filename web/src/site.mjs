@@ -141,6 +141,12 @@ export const GALLERY = [
   { cat: 'Before and after', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-before-after-2-st-augustine.jpg', alt: 'Patio before and after: stepping stones replaced with a paver patio in St. Augustine, FL', caption: 'Patio, before and after' },
 ];
 
+// Randy's YouTube Shorts. `id` is the part after youtube.com/shorts/.
+// They show in a "Watch the work" section on the Projects page.
+export const VIDEOS = [
+  { id: 'P_TjHwO681Q', title: 'Travertine installation walk-through' },
+];
+
 export const MATERIALS = [
   { pattern: 'p-herring', photo: 'concrete-pavers-herringbone-border.jpg', alt: 'Concrete pavers in herringbone with a contrasting border', name: 'Concrete pavers', text: 'The most popular choice. Endless colours and patterns.' },
   { pattern: 'p-bond', photo: 'clay-pavers-herringbone.jpg', alt: 'Traditional 4x8 clay pavers in a herringbone pattern', name: 'Brick and clay', text: 'Classic colour that deepens with age.' },

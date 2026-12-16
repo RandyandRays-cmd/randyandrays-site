@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS } from './src/site.mjs';
+import { BIZ, AREAS, PROJECT_TYPES, BEST_TIMES, SERVICES, ALSO, GALLERY, MATERIALS, REVIEWS, VIDEOS } from './src/site.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
@@ -144,7 +144,8 @@ pages.push({
   desc: 'Recent paver driveways, patios, pool decks and specialty stone work in Jacksonville, St. Johns, Clay County and Nassau County.',
   body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Recent work around Northeast Florida</h1>
 <div class="rr-filter" role="group" aria-label="Filter projects">${cats.map((c, i) => `<button type="button" data-gf="${esc(c)}" class="${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div>
-<div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>${band}`,
+<div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>
+${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Videos</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${VIDEOS.map((v) => `<figure class="rr-vid" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${esc(v.title)}</figcaption></figure>`).join('')}</div></section>` : ''}${band}`,
 });
 
 // Materials
