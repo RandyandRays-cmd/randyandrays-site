@@ -37,7 +37,7 @@ export const SERVICES = [
     id: 'driveways', name: 'Paver driveways', type: 'Paver driveway', pattern: 'p-herring', photo: 'curved-paver-driveway-ponte-vedra.jpg', alt: 'Curved concrete paver driveway leading to a three-car garage in Ponte Vedra, FL',
     caption: 'Paver driveway', where: 'Orange Park',
     short: 'New installs, replacements, extensions and repairs in concrete pavers, brick or travertine.',
-    intro: 'A paver driveway takes turning tires, Florida rain and summer heat every day. It lasts when the base under it is dug, compacted and drained properly, and that is where we spend our time.',
+    intro: 'Your driveway carries the weight of your cars every day, through Florida rain and summer heat. A paver driveway lasts when the ground under it is dug out, packed down and drained the right way. That is where we put our time.',
     points: [
       'New driveways, full replacements of cracked concrete, and extensions to widen what you have',
       'Concrete pavers, brick, clay or travertine, in the pattern and border you choose',
