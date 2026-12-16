@@ -72,6 +72,10 @@ img{max-width:100%;display:block}
 .rr-quote{background:var(--rr-stone);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .rr-quote p{margin:0;font-family:var(--rr-display);font-size:19px;font-weight:700;color:var(--rr-slate);line-height:1.3}
 .rr-quote small{color:var(--rr-muted)}
+.rr-faq{display:grid;gap:10px;max-width:780px}
+.rr-faq details{background:var(--rr-stone);border-radius:10px;padding:0 18px}
+.rr-faq summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--rr-slate);min-height:24px}
+.rr-faq details p{margin:0 0 16px;color:var(--rr-muted)}
 .rr-slot{border:1.5px dashed var(--rr-clay);border-radius:10px;padding:14px;color:var(--rr-clay-d);font-size:13px;background:rgba(181,83,47,.06)}
 .rr-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .rr-areas span{background:#fff;border:1px solid var(--rr-stone);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--rr-slate2)}

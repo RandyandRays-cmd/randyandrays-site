@@ -15,6 +15,14 @@ export const BIZ = {
   // Randy to add his licence number. Leave empty to show "Licensed & insured" only.
   licence: '',
   warranty: 'Up to a 5-year craftsmanship warranty',
+  owner: 'Randy Metzger',
+  // Randy & Ray's LLC was formed in 2006 (Randy, Dec 2026). He has worked in the trade since 2003.
+  founded: '2006',
+  city: 'Jacksonville',
+  region: 'FL',
+  // Public profiles (Google Business Profile, Facebook, Nextdoor...). AI assistants use
+  // these to confirm the business is real. Leave empty until Randy gives the links.
+  profiles: [],
 };
 
 export const AREAS = [
@@ -130,6 +138,60 @@ export const MATERIALS = [
   { pattern: 'p-marble', photo: '', name: 'Natural marble', text: 'Every slab unique. Patios, walkways and entries.' },
   { pattern: 'p-porc', photo: '', name: 'Large-format porcelain', text: 'Resists stains, fading and humidity. Clean modern look.' },
   { pattern: 'p-basket', photo: '', name: 'Sealing', text: 'Wet-look or matte, with joint sand stabilisation and UV protection.' },
+];
+
+// Questions customers ask. Shown on /faq, in the FAQ schema and in /llms.txt,
+// so search engines and AI assistants can quote the answers directly.
+// Plain answers only: no prices, no promised dates.
+export const FAQS = [
+  {
+    q: "What does Randy & Ray's do?",
+    a: `We are a hardscape contractor in Jacksonville and Northeast Florida. We install paver driveways, pool decks, patios, outdoor kitchens, fire pits and retaining and sitting walls, and we clean, seal and repair existing pavers.`,
+  },
+  {
+    q: 'What areas do you serve?',
+    a: `${AREAS.slice(0, -1).join(', ')} and ${AREAS[AREAS.length - 1]}. If you are nearby and not on the list, call and ask.`,
+  },
+  {
+    q: 'Are estimates free?',
+    a: 'Yes. Randy comes out, measures, checks the soil and drainage, and gives you a written quote with materials, layout and price. There is no charge and no obligation.',
+  },
+  {
+    q: 'How much does a paver driveway or patio cost?',
+    a: 'It depends on the size, the material, how much digging and base work the site needs, and access for equipment. We do not quote prices over the phone. Randy prices each job after the free site visit, line by line.',
+  },
+  {
+    q: 'How quickly will I hear back?',
+    a: `Within one business day. Office hours are ${BIZ.hours}. You can call ${BIZ.phone} or send a request on the free estimate page.`,
+  },
+  {
+    q: 'Do you offer a warranty?',
+    a: `Yes. Most new installations come with ${BIZ.warranty.toLowerCase()}. Ask Randy at the site visit what it covers for your project.`,
+  },
+  {
+    q: 'Are you licensed and insured?',
+    a: 'Yes. Randy & Ray\'s is licensed and insured.',
+  },
+  {
+    q: 'What materials do you install?',
+    a: 'Concrete pavers, brick and clay pavers, travertine, natural marble and large-format porcelain. We also seal pavers in a wet-look or matte finish.',
+  },
+  {
+    q: 'What is the best material for a pool deck in Florida?',
+    a: 'Travertine and light-coloured pavers stay cooler under bare feet in full sun. Whatever you choose, the deck needs a slip-resistant surface and drainage that carries water away from the pool and the house.',
+  },
+  {
+    q: 'Why do pavers sink, and how do you stop it?',
+    a: 'Pavers sink when the base under them was not dug deep enough or compacted properly, or when water washes it out. We dig out the base, compact it in layers and plan the drainage before a single paver goes down.',
+  },
+  {
+    q: 'Can you fix or clean pavers someone else installed?',
+    a: 'Yes. We pressure wash, remove the white haze called efflorescence, re-level sunken or lifted pavers, add fresh stabilised joint sand and seal. No job is too small.',
+  },
+  {
+    q: 'Do you work with general contractors?',
+    a: 'Yes. We take on the hardscape part of residential and commercial jobs and run it ourselves, with a clean site, so the superintendent can focus on the rest of the project. Call Randy to talk about an upcoming job.',
+  },
 ];
 
 // Real customer reviews go here, for example:
