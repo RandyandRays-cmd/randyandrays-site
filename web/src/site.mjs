@@ -42,7 +42,6 @@ export const SERVICES = [
       'New driveways, full replacements of cracked concrete, and extensions to widen what you have',
       'Concrete pavers, brick, clay or travertine, in the pattern and border you choose',
       'Base dug out and compacted in layers so the surface stays flat',
-      'Repairs and re-leveling for sunken or shifted pavers',
     ],
   },
   {
