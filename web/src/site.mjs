@@ -59,8 +59,8 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'patios', name: 'Patios', type: 'Patio', pattern: 'p-bond', photo: 'paver-patio-sitting-wall-jacksonville.jpg', alt: 'Curved paver patio with a sitting wall along a fenced backyard in Jacksonville, FL',
-    caption: 'Paver patio with sitting wall', where: 'Jacksonville',
+    id: 'patios', name: 'Patios', type: 'Patio', pattern: 'p-bond', photo: 'large-format-tile-patio-brick-border.jpg', alt: 'Raised large-format tile patio with a used-brick border and lounge chairs',
+    caption: 'Large-format tile patio with brick border', where: 'Jacksonville',
     short: 'From a simple backyard patio to a multi-zone entertaining space with lighting and walkways.',
     intro: 'A patio can be a small place for two chairs or a full outdoor room. We lay it out with you on site so it fits the yard, the shade and the way you use the space.',
     points: [
@@ -120,6 +120,8 @@ export const GALLERY = [
   { cat: 'Driveways', svc: 'driveways', pattern: 'p-herring', photo: 'paver-driveway-ranch-home-st-augustine.jpg', alt: 'Light concrete paver driveway with a soldier course border at a single-story home in St. Augustine, FL', caption: 'Paver driveway' },
   { cat: 'Driveways', svc: 'driveways', pattern: 'p-herring', photo: 'paver-driveway-parking-pad-jacksonville.jpg', alt: 'Paver driveway and parking pad next to a wood deck in Jacksonville, FL', caption: 'Paver driveway and parking pad' },
   { cat: 'Driveways', svc: 'driveways', pattern: 'p-herring', photo: 'paver-driveway-new-install-jacksonville.jpg', alt: "Newly installed paver driveway with a Randy & Ray's job sign in Jacksonville, FL", caption: 'Paver driveway' },
+  { cat: 'Patios', svc: 'patios', pattern: 'p-porc', photo: 'large-format-tile-patio-oceanfront-home.jpg', alt: 'Large-format tile patio with a brick border along the back of a two-story home', caption: 'Large-format tile patio' },
+  { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'paver-patio-sitting-wall-jacksonville.jpg', alt: 'Curved paver patio with a sitting wall along a fenced backyard in Jacksonville, FL', caption: 'Paver patio with sitting wall' },
   { cat: 'Patios', svc: 'patios', pattern: 'p-bond', photo: 'clay-paver-covered-patio-palencia.jpg', alt: 'Red clay pavers in a herringbone pattern on a covered patio in Palencia, St. Johns, FL', caption: 'Clay paver patio' },
   { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-bond', photo: 'paver-patio-fire-pit-lake-fernandina-beach.jpg', alt: 'Paver patio with a round fire pit and seat wall facing a lake in Fernandina Beach, FL', caption: 'Paver patio and fire pit' },
   { cat: 'Patios', svc: 'outdoor-kitchens', pattern: 'p-bond', photo: 'paver-patio-fire-pit-lighting-nassau-county.jpg', alt: 'Large paver patio with a fire pit, seat walls and outdoor lighting in Nassau County, FL', caption: 'Fire pit patio with lighting' },
@@ -157,7 +159,7 @@ export const MATERIALS = [
   { pattern: 'p-bond', photo: 'clay-pavers-herringbone.jpg', alt: 'Traditional 4x8 clay pavers in a herringbone pattern', name: 'Brick and clay', text: 'Classic color that deepens with age.' },
   { pattern: 'p-trav', photo: 'travertine-lanai-floor.jpg', alt: 'Travertine lanai floor in a French pattern', name: 'Travertine', text: 'Natural stone that stays cool in direct sun. Pool decks, patios, drives.' },
   { pattern: 'p-marble', photo: '', name: 'Natural marble', text: 'Every slab unique. Patios, walkways and entries.' },
-  { pattern: 'p-porc', photo: '', name: 'Large-format porcelain', text: 'Resists stains, fading and humidity. Clean modern look.' },
+  { pattern: 'p-porc', photo: 'large-format-tile-patio-brick-border.jpg', alt: 'Large-format porcelain tile patio with a brick border', name: 'Large-format porcelain', text: 'Resists stains, fading and humidity. Clean modern look.' },
   { pattern: 'p-basket', photo: '', name: 'Sealing', text: 'Wet-look or matte, with joint sand stabilization and UV protection.' },
 ];
 
