@@ -14,11 +14,11 @@ const NAV = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Projects']
 // Captions show the project type only, no location.
 // `alt` describes the photo for Google and screen readers; it is not shown on the page.
 // With no photo, a stone pattern shows instead; `label` puts words over it.
-function photo({ pattern, photo: file, caption, alt: altText, label }, cls = '') {
+function photo({ pattern, photo: file, caption, alt: altText, label, labelNote }, cls = '') {
   const alt = altText || caption || '';
   const inner = file
     ? `<img src="/images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`
-    : `<svg class="tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pattern})"/><rect width="100%" height="100%" fill="url(#g-sky)"/></svg>${label ? `<span class="photo-label">${esc(label)}</span>` : ''}`;
+    : `<svg class="tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pattern})"/><rect width="100%" height="100%" fill="url(#g-sky)"/></svg>${label ? `<span class="photo-label"><b>${esc(label)}</b>${labelNote ? `<small>${esc(labelNote)}</small>` : ''}</span>` : ''}`;
   if (!file && label) caption = '';
   const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
   return `<figure class="photo ${cls}" style="margin:0">${inner}${cap}</figure>`;

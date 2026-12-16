@@ -96,6 +96,7 @@ export const SERVICES = [
   {
     id: 'cleaning-sealing', name: 'Cleaning, sealing and repairs', type: 'Cleaning or sealing', pattern: 'p-herring', photo: '',
     label: 'Cleaning, Sealing & Repairs',
+    labelNote: 'Sealing your pavers extends their life. A cleaning once or twice a year protects them for years to come.',
     caption: 'Re-sealed herringbone drive', where: 'Lake Asbury, Clay County',
     short: 'Pressure washing, efflorescence removal, sealing, re-levelling and joint sand. No job too small.',
     intro: 'Pavers that have gone dull, hazy or uneven can usually be brought back. We clean, repair and seal existing work, including work we did not install. No job is too small.',
