@@ -25,7 +25,8 @@ export const AREAS = [
 // The choices on step 1 of the free estimate form.
 export const PROJECT_TYPES = [
   'Paver driveway', 'Pool deck', 'Patio', 'Outdoor kitchen or fire pit', 'Wall',
-  'Pergola or shade', 'Specialty stone', 'Cleaning or sealing', 'Repairs', 'Not sure yet',
+  'Pergola or shade', 'Specialty stone', 'Cleaning or sealing', 'Repairs',
+  'Commercial or contractor project', 'Not sure yet',
 ];
 
 export const BEST_TIMES = ['Any time', 'Morning (8 to 11am)', 'Midday (11am to 1pm)', 'Afternoon (1 to 4:30pm)'];
