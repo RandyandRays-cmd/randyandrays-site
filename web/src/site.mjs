@@ -158,7 +158,9 @@ export const GALLERY = [
 // Randy's YouTube Shorts. `id` is the part after youtube.com/shorts/.
 // They show in a "Watch the work" section on the Projects page, and on the
 // service page named in `svc`. `wide: true` for a landscape video.
+// `feature: true` shows it large, right under the top of that service page.
 export const VIDEOS = [
+  { id: 'ZnGJ6q3amP4', title: 'Driveway renovation by Randy & Ray\'s', svc: 'driveways', wide: true, feature: true },
   { id: 'mRWsvPnzn6o', title: 'Huge transformation of a driveway and deck', svc: 'driveways', wide: true },
   { id: 'eoLTZ1e9M5g', title: 'Secret Garden', svc: '', wide: true },
   { id: 'gBvlBe9xADA', title: 'Oceanfront hardscape', svc: '', wide: true },

@@ -144,3 +144,6 @@ button,input,select,textarea{font-family:inherit}
 .photo.wide{aspect-ratio:1024/357;align-self:center}
 .photo.wide figcaption{display:none}
 .photo.small{width:100%;max-width:300px;justify-self:center;align-self:center;margin:0 auto}
+.rr-feature{margin-top:16px}
+.rr-feature .rr-vid.wide{max-width:960px;margin:0 auto}
+.rr-feature .rr-vid figcaption{display:none}
