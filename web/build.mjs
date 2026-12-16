@@ -76,6 +76,7 @@ ${footer}
 `;
 }
 
+const video = (v) => `<figure class="rr-vid${v.wide ? ' wide' : ''}" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${esc(v.title)}</figcaption></figure>`;
 const svcCards = (list) => `<div class="rr-svc">${list.map((s) => `<a class="card" href="/services/${s.id}">${photo({ ...s, caption: '', where: '' })}<div class="b"><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="more">See more →</span></div></a>`).join('')}</div>`;
 const areaChips = `<div class="rr-areas">${AREAS.map((a) => `<span>${esc(a)}</span>`).join('')}</div>`;
 
@@ -121,6 +122,7 @@ pages.push({
 // One page per service
 for (const s of SERVICES) {
   const related = GALLERY.filter((g) => g.svc === s.id).slice(0, 3);
+  const vids = VIDEOS.filter((v) => v.svc === s.id);
   pages.push({
     path: `/services/${s.id}`,
     title: `${s.name} in Jacksonville and Northeast Florida | ${BIZ.name}`,
@@ -132,6 +134,7 @@ for (const s of SERVICES) {
 <div class="rr-badges"><span>Free site visit and written quote</span><span>${esc(BIZ.warranty)}</span></div></div>
 ${photo(s, 'tall')}</div></section>
 ${related.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Recent work</p><h2 class="sec">Projects like this</h2><div class="rr-gal">${related.map((g) => photo(g)).join('')}</div><p style="margin:16px 0 0"><a href="/projects">See all projects</a></p></section>` : ''}
+${vids.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Video</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${vids.map(video).join('')}</div></section>` : ''}
 <section class="rr-sec" style="padding-top:0"><p class="rr-kick">Where we work</p><h2 class="sec">${esc(s.name)} across Northeast Florida</h2>${areaChips}</section>${band}`,
   });
 }
@@ -145,7 +148,7 @@ pages.push({
   body: `<section class="rr-sec"><p class="rr-kick">Projects</p><h1 class="pg">Recent work around Northeast Florida</h1>
 <div class="rr-filter" role="group" aria-label="Filter projects">${cats.map((c, i) => `<button type="button" data-gf="${esc(c)}" class="${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div>
 <div class="rr-gal" id="gal">${GALLERY.map((g) => `<div data-cat="${esc(g.cat)}">${photo(g)}</div>`).join('')}</div></section>
-${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Videos</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${VIDEOS.map((v) => `<figure class="rr-vid" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${esc(v.title)}</figcaption></figure>`).join('')}</div></section>` : ''}${band}`,
+${VIDEOS.length ? `<section class="rr-sec" style="padding-top:0"><p class="rr-kick">Videos</p><h2 class="sec">Watch the work</h2><div class="rr-vids">${VIDEOS.map(video).join('')}</div></section>` : ''}${band}`,
 });
 
 // Materials

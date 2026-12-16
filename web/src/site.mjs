@@ -142,9 +142,11 @@ export const GALLERY = [
 ];
 
 // Randy's YouTube Shorts. `id` is the part after youtube.com/shorts/.
-// They show in a "Watch the work" section on the Projects page.
+// They show in a "Watch the work" section on the Projects page, and on the
+// service page named in `svc`. `wide: true` for a landscape video.
 export const VIDEOS = [
-  { id: 'P_TjHwO681Q', title: 'Travertine installation walk-through' },
+  { id: 'mRWsvPnzn6o', title: 'Huge transformation of a driveway and deck', svc: 'driveways', wide: true },
+  { id: 'P_TjHwO681Q', title: 'Travertine installation walk-through', svc: '' },
 ];
 
 export const MATERIALS = [
