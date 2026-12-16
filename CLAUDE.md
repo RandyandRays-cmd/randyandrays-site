@@ -16,6 +16,7 @@ Website and CRM for Randy & Ray's LLC, a hardscape contractor in Jacksonville an
 
 - Build the site: `node web/build.mjs`
 - Run everything locally: `cd api && npm run dev` (in-memory leads, no sign-in), then http://localhost:8080
+- Check the built site: `node web/check.mjs` (links, images under 400 KB, basic HTML). Shrink photos before adding them.
 - Tests: `cd api && npm test`
 
 ## Voice
