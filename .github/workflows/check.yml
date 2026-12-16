@@ -1,0 +1,31 @@
+# The robot reviewer. On every pull request it builds the site and checks it:
+#   1. every link and image on every page points to something that exists
+#   2. no image is larger than 400 KB
+#   3. every page has the basic HTML a browser and Google expect
+# A red mark here means do not merge yet. It uses no secrets and cannot
+# publish, send or change anything.
+#
+# Actions used (both published by GitHub):
+#   actions/checkout    copies this repository onto the borrowed computer
+#   actions/setup-node  installs Node, which runs the build and the check
+name: Site check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site-check:
+    name: Links, image size and HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the site
+        run: node web/build.mjs
+      - name: Check links, image sizes and HTML
+        run: node web/check.mjs

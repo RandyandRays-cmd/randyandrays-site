@@ -6,7 +6,7 @@ Everything runs on Google Cloud, and GitHub publishes it automatically.
 
 | Part | What it is | Where it runs |
 | --- | --- | --- |
-| Website | 14 pages: home, services, one page per service, projects, materials, about, free estimate | Firebase Hosting |
+| Website | 15 pages: home, services, one page per service, projects, materials, about, FAQ, free estimate | Firebase Hosting |
 | Quote form | The 3-step free estimate form. Every request becomes a lead | Cloud Run |
 | CRM | `/admin`: a board of leads from New to Done, behind Google sign-in | Cloud Run + Firebase sign-in |
 | Leads | Where requests, notes and quote amounts are kept | Firestore |
@@ -36,6 +36,8 @@ cd api && npm run dev
 Open http://localhost:8080. On your own computer, leads are kept in memory only and `/admin` opens without signing in. Send a quote request, then open http://localhost:8080/admin to see it arrive.
 
 Run the tests with `cd api && npm test`.
+
+Check the built site with `node web/check.mjs`. It fails on a broken link, a missing image, an image over 400 KB or a page missing its basic HTML. The same check runs on every pull request as "Site check".
 
 ## One-time Google Cloud setup
 
