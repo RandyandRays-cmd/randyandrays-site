@@ -75,6 +75,12 @@ The email is sent through the company's own Gmail. A Google Workspace super admi
 
 To send alerts to a different company mailbox, add an `ALERT_EMAIL` value in GitHub and run the Deploy workflow.
 
+## Sales pitches
+
+Requests that read like a sales pitch (SEO, leads, loans, website work) are saved under "Sales pitch" in `/admin` and send no email. Tick "Show sales pitches" to see them. "Not a pitch, move to New" puts one back.
+
+If a pitch gets through, open it and press "Sales pitch". Later requests from the same phone or email are then set aside too. The wording rules are in `api/pitch.mjs`.
+
 ## Switching randyandrays.com to the new site
 
 Do this only when the preview address looks right.

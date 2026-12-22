@@ -1,8 +1,9 @@
 // The quote form endpoint and the CRM endpoints.
 import express from 'express';
 import { STAGES } from './store.mjs';
+import { pitchReason, sameSender } from './pitch.mjs';
 
-const STAGE_LABELS = { new: 'New', contacted: 'Contacted', visit: 'Site visit', quoted: 'Quote sent', won: 'Won', done: 'Done', lost: 'Lost' };
+const STAGE_LABELS = { new: 'New', contacted: 'Contacted', visit: 'Site visit', quoted: 'Quote sent', won: 'Won', done: 'Done', lost: 'Lost', pitch: 'Sales pitch' };
 const SOURCES = ['Website form', 'Phone', 'Referral', 'Supplier referral', 'X', 'Other'];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -65,6 +66,18 @@ export function createApp({ store, verifyToken, adminEmails = [], devMode = fals
     }
   }
 
+  // Why a request looks like a sales pitch, or null. If the check itself fails,
+  // the request counts as a real customer.
+  async function pitchCheck(fields) {
+    try {
+      if ((await store.listBlocked()).some((l) => sameSender(fields, l))) return 'you marked this sender before';
+      return pitchReason(fields);
+    } catch (e) {
+      console.error('pitch check failed', e);
+      return null;
+    }
+  }
+
   // ---- public: the free estimate form ----
   app.post('/api/quote', async (req, res) => {
     const b = req.body || {};
@@ -80,10 +93,12 @@ export function createApp({ store, verifyToken, adminEmails = [], devMode = fals
       const fields = leadFields(b);
       const problem = leadProblem(fields);
       if (problem) return fail(400, problem);
+      const pitch = await pitchCheck(fields);
       const at = now();
-      const lead = { ...fields, source: 'Website form', stage: 'new', quoteAmount: null, page: clean(b.page, 200), referrer: clean(b.referrer, 300), createdAt: at, updatedAt: at };
-      const id = await store.createLead(lead, { type: 'created', text: 'Request received from the website form', at, by: 'website' });
-      await alertRandy(id, lead);
+      const lead = { ...fields, source: 'Website form', stage: pitch ? 'pitch' : 'new', ...(pitch && { pitchBy: 'filter' }), quoteAmount: null, page: clean(b.page, 200), referrer: clean(b.referrer, 300), createdAt: at, updatedAt: at };
+      const id = await store.createLead(lead, { type: 'created', text: `Request received from the website form${pitch ? `. Set aside as a sales pitch: ${pitch}` : ''}`, at, by: 'website' });
+      // A pitch gets the same "thanks" as anyone else, but no email to Randy.
+      if (!pitch) await alertRandy(id, lead);
       return finish();
     } catch (e) {
       console.error('quote failed', e);
@@ -140,7 +155,7 @@ export function createApp({ store, verifyToken, adminEmails = [], devMode = fals
     const at = now(), patch = { updatedAt: at }, notes = [];
     if (b.stage !== undefined) {
       if (!STAGES.includes(b.stage)) return res.status(400).json({ ok: false, error: 'Unknown stage.' });
-      if (b.stage !== current.stage) { patch.stage = b.stage; notes.push(`Moved to ${STAGE_LABELS[b.stage]}`); }
+      if (b.stage !== current.stage) { patch.stage = b.stage; if (b.stage === 'pitch') patch.pitchBy = 'admin'; notes.push(`Moved to ${STAGE_LABELS[b.stage]}`); }
     }
     if (b.quoteAmount !== undefined) {
       const n = b.quoteAmount === null || b.quoteAmount === '' ? null : Number(b.quoteAmount);

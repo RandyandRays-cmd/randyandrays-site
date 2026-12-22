@@ -56,7 +56,9 @@
     var pipe = leads.filter(function (l) { return l.stage === 'quoted' || l.stage === 'won'; }).reduce(function (a, l) { return a + (l.quoteAmount || 0); }, 0);
     var fresh = leads.filter(function (l) { return l.stage === 'new'; }).length;
     $('#stats').innerHTML = '<span>New<b>' + fresh + '</b></span><span>Open leads<b>' + open.length + '</b></span><span>Quoted and won<b>' + money(pipe) + '</b></span>';
-    var cols = stages.filter(function (s) { return s.id !== 'lost' || $('#showLost').checked; });
+    var cols = stages.filter(function (s) { return s.id === 'lost' ? $('#showLost').checked : s.id !== 'pitch' || $('#showPitch').checked; });
+    var pitches = leads.filter(function (l) { return l.stage === 'pitch'; }).length;
+    $('#pitchLabel').textContent = 'Show sales pitches' + (pitches ? ' (' + pitches + ')' : '');
     $('#board').innerHTML = cols.map(function (s) {
       var ls = leads.filter(function (l) { return l.stage === s.id; });
       return '<section class="col" aria-label="' + esc(s.label) + '"><h3><span>' + esc(s.label) + '</span><span>' + ls.length + '</span></h3>' +
@@ -68,8 +70,9 @@
 
   function drawLead(l) {
     var i = stages.map(function (s) { return s.id; }).indexOf(l.stage);
-    var main = stages.filter(function (s) { return s.id !== 'lost'; });
-    var prev = l.stage === 'lost' ? null : main[i - 1], next = l.stage === 'lost' ? null : main[i + 1];
+    var main = stages.filter(function (s) { return s.id !== 'lost' && s.id !== 'pitch'; });
+    var closed = l.stage === 'lost' || l.stage === 'pitch';
+    var prev = closed ? null : main[i - 1], next = closed ? null : main[i + 1];
     var digits = (l.phone || '').replace(/[^\d+]/g, '');
     $('#leadBody').innerHTML = '<div class="ld"><div class="hd"><div><h2 id="ldName">' + esc(l.name || 'No name') + '</h2><span class="pill">' + esc(label(l.stage)) + '</span></div><button type="button" class="btn" data-close>Close</button></div>' +
       '<div class="btns">' + (digits ? '<a class="btn pri" href="tel:' + esc(digits) + '">Call</a><a class="btn" href="sms:' + esc(digits) + '">Text</a>' : '') + (l.email ? '<a class="btn" href="mailto:' + esc(l.email) + '">Email</a>' : '') + '</div>' +
@@ -77,7 +80,8 @@
       '<div class="sect"><h3>Move it along</h3><div class="btns">' +
         (prev ? '<button type="button" class="btn" data-stage="' + prev.id + '">← ' + esc(prev.label) + '</button>' : '') +
         (next ? '<button type="button" class="btn pri" data-stage="' + next.id + '">Move to ' + esc(next.label) + ' →</button>' : '') +
-        (l.stage === 'lost' ? '<button type="button" class="btn pri" data-stage="new">Reopen as New</button>' : '<button type="button" class="btn" data-stage="lost">Mark lost</button>') + '</div></div>' +
+        (closed ? '<button type="button" class="btn pri" data-stage="new">' + (l.stage === 'pitch' ? 'Not a pitch, move to New' : 'Reopen as New') + '</button>' : '<button type="button" class="btn" data-stage="lost">Mark lost</button>') +
+        (l.stage === 'pitch' ? '' : '<button type="button" class="btn" data-stage="pitch">Sales pitch</button>') + '</div></div>' +
       '<div class="sect"><h3>Quote amount</h3><form class="inline" id="quoteForm"><label style="max-width:200px">Dollars<input id="quoteAmt" inputmode="decimal" value="' + (l.quoteAmount == null ? '' : esc(l.quoteAmount)) + '"></label><button class="btn">Save amount</button></form></div>' +
       '<div class="sect"><h3>Add a note</h3><form id="noteForm" style="display:flex;flex-direction:column;gap:8px"><label>Note<textarea id="noteText" maxlength="2000" placeholder="Called, left a voicemail. Site visit Thursday 9am."></textarea></label><div><button class="btn">Save note</button></div></form></div>' +
       '<p class="err" id="ldErr" role="alert"></p>' +
@@ -104,6 +108,7 @@
   });
   $('#refresh').addEventListener('click', load);
   $('#showLost').addEventListener('change', draw);
+  $('#showPitch').addEventListener('change', draw);
   $('#add').addEventListener('click', function () { $('#addForm').reset(); $('#addErr').textContent = ''; $('#addDlg').showModal(); });
   $('#addCancel').addEventListener('click', function () { $('#addDlg').close(); });
   $('#addForm').addEventListener('submit', function (e) {
