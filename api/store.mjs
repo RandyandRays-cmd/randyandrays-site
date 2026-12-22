@@ -1,7 +1,7 @@
 // Where leads are kept. Firestore in production; a simple in-memory list for
 // local development and tests (STORE=memory).
 
-export const STAGES = ['new', 'contacted', 'visit', 'quoted', 'won', 'done', 'lost'];
+export const STAGES = ['new', 'contacted', 'visit', 'quoted', 'won', 'done', 'lost', 'pitch'];
 
 export function memoryStore() {
   const leads = new Map();
@@ -17,6 +17,10 @@ export function memoryStore() {
       return [...leads.entries()]
         .map(([id, { activity, ...l }]) => ({ id, ...l }))
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    // Senders Randy himself marked as sales pitches.
+    async listBlocked() {
+      return [...leads.values()].filter((l) => l.stage === 'pitch' && l.pitchBy === 'admin');
     },
     async getLead(id) {
       const l = leads.get(id);
@@ -53,6 +57,10 @@ export async function firestoreStore() {
     async listLeads() {
       const snap = await col.orderBy('createdAt', 'desc').limit(500).get();
       return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    },
+    async listBlocked() {
+      const snap = await col.where('stage', '==', 'pitch').get();
+      return snap.docs.map((d) => d.data()).filter((l) => l.pitchBy === 'admin');
     },
     async getLead(id) {
       const ref = col.doc(id);
