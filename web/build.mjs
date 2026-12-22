@@ -127,8 +127,7 @@ const shortForm = `<form class="rr-form short" id="qform" method="post" action="
 <div id="qsteps">
 <h2>Get a free estimate</h2>
 <div class="row"><label for="q_first">First name<input id="q_first" name="firstName" maxlength="60" autocomplete="given-name" required></label><label for="q_phone">Phone<input id="q_phone" name="phone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" required></label></div>
-<div class="row"><label for="q_type">Project<select id="q_type" name="service"><option value="">Choose one</option>${PROJECT_TYPES.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label for="q_addr">Town<input id="q_addr" name="address" maxlength="200" autocomplete="address-level2"></label></div>
-<label for="q_desc">What would you like done? (optional)<textarea id="q_desc" name="description" maxlength="2000" rows="2"></textarea></label>
+<div class="row"><label for="q_type">Project<select id="q_type" name="service"><option value="">Choose one</option>${PROJECT_TYPES.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label for="q_addr">Location<input id="q_addr" name="address" maxlength="200" autocomplete="address-level2"></label></div>
 ${formGuard}
 <div class="rr-btns"><button type="submit" class="rr-cta" id="qsend">Send my request</button><a class="rr-ghost" href="/projects">See our work</a></div>
 <p class="rr-sm">Rather use email or add more detail? <a href="/free-estimate">Use the full form</a>.</p>
