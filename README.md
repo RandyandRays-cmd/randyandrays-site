@@ -10,6 +10,7 @@ Everything runs on Google Cloud, and GitHub publishes it automatically.
 | Quote form | The 3-step free estimate form. Every request becomes a lead | Cloud Run |
 | CRM | `/admin`: a board of leads from New to Done, behind Google sign-in | Cloud Run + Firebase sign-in |
 | Leads | Where requests, notes and quote amounts are kept | Firestore |
+| Email alerts | An email to Randy for every quote request | Gmail |
 | Deploys | Merge a pull request and the site updates itself | GitHub Actions |
 
 The domain, DNS and email stay where they are. Only the website records change on switch day.
@@ -51,7 +52,7 @@ Do this once, signed in as the Google account that owns the business.
    bash scripts/setup-google-cloud.sh YOUR_PROJECT_ID
    ```
 
-3. Do the two things it prints at the end: turn on Google sign-in, and add five values in GitHub.
+3. Do the three things it prints at the end: turn on Google sign-in, add five values in GitHub, and allow the email alerts.
 4. Merge a pull request, or run the Deploy workflow by hand. The site appears at `https://YOUR_PROJECT_ID.web.app`.
 
 Until step 3 is done, pull requests are still checked, but nothing is published.
@@ -66,6 +67,14 @@ To add a real photo: put the file in `web/static/images/` and write its file nam
 
 To let someone into the CRM: add their Google account to the `ADMIN_EMAILS` value in GitHub and run the Deploy workflow.
 
+## Email alerts
+
+Every quote request is saved first, then emailed to randy@randyandrays.com. Pressing Reply writes to the customer. If the email fails, the lead is still in `/admin`, with a note in its history.
+
+The email is sent through the company's own Gmail. A Google Workspace super administrator allows this once: admin.google.com, Security, Access and data control, API controls, Manage Domain Wide Delegation, Add new. The setup script prints the client ID and scope to paste. That scope can only send mail; it cannot read any. It covers every mailbox in the company's Workspace. To turn alerts off, delete that entry.
+
+To send alerts to a different company mailbox, add an `ALERT_EMAIL` value in GitHub and run the Deploy workflow.
+
 ## Switching randyandrays.com to the new site
 
 Do this only when the preview address looks right.
@@ -77,7 +86,7 @@ Do this only when the preview address looks right.
 
 ## Still to come
 
-- Text and email to Randy the minute a request arrives, and a thank-you to the homeowner
+- Text to Randy the minute a request arrives, and a thank-you to the homeowner
 - Photo upload on the quote form
 - Quote builder with Randy's own rates, and PDF quotes
 - Claude-drafted replies and follow-up reminders
