@@ -20,13 +20,13 @@
     });
   });
 
-  // Quote form
+  // Quote form: three steps on /free-estimate, one short step in the home page hero
   var form = $('#qform');
   if (!form) return;
   var steps = $$('fieldset[data-step]', form), typeInput = $('#q_type'), err = $('#qerr');
-  var step = 1;
+  var short = !steps.length, step = 1;
   $('#q_started').value = String(Date.now());
-  $('#qprog').hidden = false; $('#qcount').hidden = false;
+  if (!short) setUpSteps();
 
   function show(n, focus) {
     step = n;
@@ -36,24 +36,31 @@
     if (n === 2) $('#qh2').textContent = (typeInput.value || 'Your project') + ': tell us a little more';
     if (focus) { var f = $('input:not([type=hidden]),textarea,button', steps[n - 1]); if (f) f.focus(); }
   }
-  function pick(t) {
-    typeInput.value = t;
-    $$('[data-pt]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pt') === t); });
-    $('#qnext1').disabled = !t;
-  }
-  $$('[data-pt]', form).forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-pt')); }); });
-  $$('[data-qnext]', form).forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-qnext'), true); }); });
+  function setUpSteps() {
+    $('#qprog').hidden = false; $('#qcount').hidden = false;
+    function pick(t) {
+      typeInput.value = t;
+      $$('[data-pt]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pt') === t); });
+      $('#qnext1').disabled = !t;
+    }
+    $$('[data-pt]', form).forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-pt')); }); });
+    $$('[data-qnext]', form).forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-qnext'), true); }); });
 
-  // A service page can pre-pick the project type: /free-estimate?type=Pool%20deck
-  var pre = new URLSearchParams(location.search).get('type');
-  if (pre && $$('[data-pt]', form).some(function (b) { return b.getAttribute('data-pt') === pre; })) { pick(pre); show(2); } else show(1);
+    // A service page can pre-pick the project type: /free-estimate?type=Pool%20deck
+    var pre = new URLSearchParams(location.search).get('type');
+    if (pre && $$('[data-pt]', form).some(function (b) { return b.getAttribute('data-pt') === pre; })) { pick(pre); show(2); } else show(1);
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (step < 3) { if (step === 1 && !typeInput.value) return; show(step + 1, true); return; }
+    if (!short && step < 3) { if (step === 1 && !typeInput.value) return; show(step + 1, true); return; }
     var data = {};
     new FormData(form).forEach(function (v, k) { if (typeof v === 'string' && !(k in data && !v)) data[k] = v.trim(); });
     err.textContent = '';
+    if (short && !(data.firstName && data.phone)) {
+      err.textContent = 'Add your first name and phone number so Randy can reach you.';
+      $(data.firstName ? '#q_phone' : '#q_first').focus(); return;
+    }
     if (!data.firstName || !(data.phone || data.email)) { err.textContent = 'Add your first name and a phone number or email so Randy can reach you.'; return; }
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { err.textContent = 'That email address doesn\'t look right. Check it and try again.'; return; }
     data.page = location.pathname; data.referrer = document.referrer || '';
