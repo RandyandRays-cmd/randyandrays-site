@@ -115,15 +115,36 @@ const faqList = (list) => `<div class="rr-faq">${list.map((f) => `<details><summ
 
 const pages = [];
 
+// Parts shared by the full estimate form and the short one on the home page.
+// site.js runs both, so the ids match. Only one of them can be on a page.
+const formGuard = `<div class="hp" aria-hidden="true"><label for="q_company">Company website<input id="q_company" name="company" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="startedAt" id="q_started" value="">
+<p class="rr-err" id="qerr" role="alert"></p>`;
+const formDone = `<div class="rr-done" id="qdone" hidden tabindex="-1"><h3 id="qthanks">Thanks. Randy has your request.</h3><p id="qwhen">You'll get a call within one business day.</p><p class="rr-sm">Meanwhile, see some of our recent projects.</p><div class="rr-btns"><a class="rr-ghost" href="/projects">See projects</a></div></div>`;
+
+// Short estimate form in the home page hero. Leads go to the same place as the full form.
+const shortForm = `<form class="rr-form short" id="qform" method="post" action="/api/quote" novalidate>
+<div id="qsteps">
+<h2>Get a free estimate</h2>
+<div class="row"><label for="q_first">First name<input id="q_first" name="firstName" maxlength="60" autocomplete="given-name" required></label><label for="q_phone">Phone<input id="q_phone" name="phone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" required></label></div>
+<div class="row"><label for="q_type">Project<select id="q_type" name="service"><option value="">Choose one</option>${PROJECT_TYPES.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label for="q_addr">Town<input id="q_addr" name="address" maxlength="200" autocomplete="address-level2"></label></div>
+<label for="q_desc">What would you like done? (optional)<textarea id="q_desc" name="description" maxlength="2000" rows="2"></textarea></label>
+${formGuard}
+<div class="rr-btns"><button type="submit" class="rr-cta" id="qsend">Send my request</button><a class="rr-ghost" href="/projects">See our work</a></div>
+<p class="rr-sm">Rather use email or add more detail? <a href="/free-estimate">Use the full form</a>.</p>
+</div>
+${formDone}
+</form>`;
+
 // Home
 pages.push({
   path: '/', schema: [business, faqSchema(FAQS.slice(0, 6))],
   title: `${BIZ.name} | Paver driveways, pool decks and patios in Jacksonville, FL`,
   desc: `Hardscape contractor in Jacksonville and Northeast Florida since ${BIZ.since}. Paver driveways, pool decks, patios, outdoor kitchens and walls. Free estimates, reply within one business day.`,
-  body: `<section class="rr-hero"><div><p class="rr-kick">Jacksonville &amp; Northeast Florida · since ${esc(BIZ.since)}</p><h1>Pavers and hardscapes, <span>built to last.</span></h1>
+  body: `<section class="rr-hero"><div class="say"><p class="rr-kick">Jacksonville &amp; Northeast Florida · since ${esc(BIZ.since)}</p><h1>Pavers and hardscapes, <span>built to last.</span></h1>
 <p class="l">Driveways, pool decks, patios, outdoor kitchens and walls. Over 20 years of getting the base right, so it still looks right in 20 more.</p>
-<div class="rr-btns"><a class="rr-cta" href="/free-estimate">Get a free estimate</a><a class="rr-ghost" href="/projects">See our work</a></div>
-<div class="rr-badges"><span>Licensed &amp; insured</span><span>5-year craftsmanship warranty</span><span>Reply within 1 business day</span></div></div>
+<div class="rr-badges"><span>Licensed &amp; insured</span><span>5-year craftsmanship warranty</span><span>Reply within 1 business day</span></div>
+${shortForm}</div>
 ${photo(SERVICES[0], 'tall')}</section>
 <div class="rr-strip"><div><b>20+</b><span>years in Northeast Florida</span></div><div><b>5-yr</b><span>craftsmanship warranty</span></div><div><b>${AREAS.length}</b><span>towns and counties served</span></div><div><b>1 day</b><span>reply to every request</span></div></div>
 <section class="rr-sec"><p class="rr-kick">What we build</p><h2 class="sec">Hardscapes for the whole property</h2>${svcCards(SERVICES)}</section>
@@ -233,12 +254,10 @@ pages.push({
 <div class="row"><label for="q_phone">Phone<input id="q_phone" name="phone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel"></label><label for="q_email">Email<input id="q_email" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email"></label></div>
 <label for="q_addr">Property address or town<input id="q_addr" name="address" maxlength="200" placeholder="Street, town" autocomplete="street-address"></label>
 <label for="q_when">Best time to call<select id="q_when" name="bestTime">${BEST_TIMES.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-<div class="hp" aria-hidden="true"><label for="q_company">Company website<input id="q_company" name="company" tabindex="-1" autocomplete="off"></label></div>
-<input type="hidden" name="startedAt" id="q_started" value="">
-<p class="rr-err" id="qerr" role="alert"></p>
+${formGuard}
 <div class="rr-btns"><button type="button" class="rr-ghost" data-qnext="2">Back</button><button type="submit" class="rr-cta" id="qsend">Send my request</button></div></fieldset>
 </div>
-<div class="rr-done" id="qdone" hidden tabindex="-1"><h3 id="qthanks">Thanks. Randy has your request.</h3><p id="qwhen">You'll get a call within one business day.</p><p class="rr-sm">Meanwhile, see some of our recent projects.</p><div class="rr-btns"><a class="rr-ghost" href="/projects">See projects</a></div></div>
+${formDone}
 </form></div></section>`,
 });
 
