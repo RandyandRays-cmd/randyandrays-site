@@ -32,7 +32,7 @@ function leadProblem(l) {
   return null;
 }
 
-export function createApp({ store, verifyToken, adminEmails = [], devMode = false, firebase = null, clock = Date.now }) {
+export function createApp({ store, verifyToken, adminEmails = [], devMode = false, firebase = null, sendAlert = null, clock = Date.now }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true);
@@ -51,6 +51,20 @@ export function createApp({ store, verifyToken, adminEmails = [], devMode = fals
 
   app.get('/api/health', (req, res) => res.json({ ok: true, store: store.kind, dev: devMode, firebase }));
 
+  // Runs after the lead is saved and never throws, so a failed email can't lose
+  // a lead or show the customer an error. A failure is noted in the lead's history.
+  async function alertRandy(id, lead) {
+    if (!sendAlert) return;
+    try {
+      await sendAlert(lead);
+    } catch (e) {
+      console.error('lead alert failed', id, e);
+      const at = now();
+      await store.updateLead(id, { updatedAt: at }, { type: 'update', text: 'The email alert for this request did not send', at, by: 'website' })
+        .catch((err) => console.error('could not note the failed alert', id, err));
+    }
+  }
+
   // ---- public: the free estimate form ----
   app.post('/api/quote', async (req, res) => {
     const b = req.body || {};
@@ -68,7 +82,8 @@ export function createApp({ store, verifyToken, adminEmails = [], devMode = fals
       if (problem) return fail(400, problem);
       const at = now();
       const lead = { ...fields, source: 'Website form', stage: 'new', quoteAmount: null, page: clean(b.page, 200), referrer: clean(b.referrer, 300), createdAt: at, updatedAt: at };
-      await store.createLead(lead, { type: 'created', text: 'Request received from the website form', at, by: 'website' });
+      const id = await store.createLead(lead, { type: 'created', text: 'Request received from the website form', at, by: 'website' });
+      await alertRandy(id, lead);
       return finish();
     } catch (e) {
       console.error('quote failed', e);

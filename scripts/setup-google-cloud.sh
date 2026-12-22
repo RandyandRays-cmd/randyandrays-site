@@ -30,7 +30,7 @@ say "2/7 Turning on the Google services the site uses"
 g services enable run.googleapis.com artifactregistry.googleapis.com firestore.googleapis.com \
   firebase.googleapis.com firebasehosting.googleapis.com firebaserules.googleapis.com \
   identitytoolkit.googleapis.com iam.googleapis.com iamcredentials.googleapis.com \
-  sts.googleapis.com cloudresourcemanager.googleapis.com serviceusage.googleapis.com
+  gmail.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com serviceusage.googleapis.com
 
 say "3/7 Creating the database and the place the backend is stored"
 g firestore databases describe --database='(default)' >/dev/null 2>&1 \
@@ -47,6 +47,9 @@ g iam service-accounts describe "$DEPLOY_SA" >/dev/null 2>&1 \
 sleep 5
 grant() { g projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$1" --role="$2" --condition=None >/dev/null; }
 grant "$RUN_SA" roles/datastore.user
+# Lets the backend sign its own request to send email alerts, so no key is stored.
+g iam service-accounts add-iam-policy-binding "$RUN_SA" \
+  --member="serviceAccount:$RUN_SA" --role=roles/iam.serviceAccountTokenCreator >/dev/null
 for role in roles/run.admin roles/artifactregistry.writer roles/firebasehosting.admin \
             roles/firebaserules.admin roles/firebase.viewer roles/serviceusage.serviceUsageConsumer; do
   grant "$DEPLOY_SA" "$role"
@@ -88,7 +91,9 @@ if [ -n "$APP_ID" ]; then
   API_KEY="$(fb "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/webApps/$APP_ID/config" | sed -n 's/.*"apiKey": *"\([^"]*\)".*/\1/p' | head -1)"
 fi
 
-say "7/7 Done. Two things left to do by hand."
+RUN_SA_ID="$(g iam service-accounts describe "$RUN_SA" --format='value(uniqueId)')"
+
+say "7/7 Done. Three things left to do by hand."
 cat <<DONE
 
 A) Turn on Google sign-in for the CRM (two clicks):
@@ -110,6 +115,13 @@ B) Add these five values in GitHub:
    gh variable set GCP_DEPLOY_SERVICE_ACCOUNT -R $REPO -b "$DEPLOY_SA"
    gh variable set FIREBASE_WEB_API_KEY -R $REPO -b "$API_KEY"
    gh variable set ADMIN_EMAILS -R $REPO -b "randy@example.com,helper@example.com"
+
+C) Allow the email alerts, signed in as a Google Workspace super administrator:
+   https://admin.google.com/ac/owl/domainwidedelegation
+   Click "Add new", paste these two values, then Authorize.
+
+   Client ID      $RUN_SA_ID
+   OAuth scopes   https://www.googleapis.com/auth/gmail.send
 
 Then merge a pull request (or run the Deploy workflow by hand) and the site
 goes live at https://$PROJECT.web.app

@@ -68,13 +68,15 @@ jobs:
         env:
           ADMIN_EMAILS: ${{ vars.ADMIN_EMAILS }}
           FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
+          # Who gets an email for each new quote request. Must be a company mailbox.
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL || 'randy@randyandrays.com' }}
         run: |
           gcloud run deploy "$SERVICE" \
             --project "$PROJECT" --region "$REGION" --image "$IMAGE" \
             --service-account "rr-api@$PROJECT.iam.gserviceaccount.com" \
             --allow-unauthenticated \
             --memory 256Mi --max-instances 3 \
-            --set-env-vars "^;^ADMIN_EMAILS=$ADMIN_EMAILS;FIREBASE_WEB_API_KEY=$FIREBASE_WEB_API_KEY" \
+            --set-env-vars "^;^ADMIN_EMAILS=$ADMIN_EMAILS;FIREBASE_WEB_API_KEY=$FIREBASE_WEB_API_KEY;ALERT_EMAIL=$ALERT_EMAIL" \
             --quiet
 
       - name: Build the website
